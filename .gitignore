@@ -1,3 +1,6 @@
+# Assignment reference (do not commit)
+assignment_reference.pdf
+
 # Python bytecode and caches
 __pycache__/
 *.py[cod]
