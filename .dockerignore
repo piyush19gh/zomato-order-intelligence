@@ -1,0 +1,42 @@
+# Version control and Docker metadata
+.git
+.gitignore
+.dockerignore
+
+# Python virtual environments
+.venv
+venv
+env
+ENV
+
+# Python caches and build artifacts
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+build
+dist
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Local generated/runtime output
+chroma_store
+logs
+reports
+experiments
+
+# Documentation and tests are not needed in the runtime image
+docs
+tests

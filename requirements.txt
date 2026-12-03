@@ -1,0 +1,8 @@
+# Initial dependency placeholder.
+#
+# The full dependency stack is intentionally NOT defined or pinned yet.
+# Add each package only when the related project part is implemented, then pin
+# the exact tested version (for example: package==1.2.3) for reproducibility.
+#
+# Do not add broad, unpinned dependency lists here prematurely.
+# Document any non-Python system prerequisites in README.md instead.
