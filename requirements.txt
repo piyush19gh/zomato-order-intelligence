@@ -14,3 +14,6 @@ joblib==1.6.0
 
 # Part B Stage 1: ETA regression (tree/tuning scripts use XGBoost)
 xgboost==3.4.1
+
+# Part B Stage 2: cancellation-risk classification (resampling in CV)
+imbalanced-learn==0.14.1
