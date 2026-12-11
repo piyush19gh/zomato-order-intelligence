@@ -424,12 +424,23 @@ def render_task12_section(res: dict) -> str:
     return "\n".join(lines)
 
 
+def _replace_task_section(text: str, marker: str, section: str) -> str:
+    """Replace one level-two task section while preserving later sections."""
+    start = text.index(marker)
+    remainder = text[start + len(marker):]
+    next_section = remainder.find("\n## ")
+    if next_section == -1:
+        return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n"
+    tail = remainder[next_section:].lstrip("\n")
+    return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n\n" + tail.rstrip() + "\n"
+
+
 def upsert_task12_report(report_path: Path, res: dict) -> None:
     marker = "## Task 12 - Resampling inside the validation loop"
     section = render_task12_section(res)
     text = report_path.read_text(encoding="utf-8") if report_path.exists() else "# Part B Stage 2 - Cancellation-risk classifier\n"
     if marker in text:
-        text = text.split(marker)[0].rstrip() + "\n\n" + section
+        text = _replace_task_section(text, marker, section)
     else:
         text = text.rstrip() + "\n\n" + section
     report_path.write_text(text, encoding="utf-8")

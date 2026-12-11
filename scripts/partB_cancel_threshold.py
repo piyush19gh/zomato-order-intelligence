@@ -375,18 +375,23 @@ def render_task14_section(oof: dict, sweep: list[dict], selection: dict, thresho
     return "\n".join(lines)
 
 
+def _replace_task_section(text: str, marker: str, section: str) -> str:
+    """Replace one level-two task section while preserving later sections."""
+    start = text.index(marker)
+    remainder = text[start + len(marker):]
+    next_section = remainder.find("\n## ")
+    if next_section == -1:
+        return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n"
+    tail = remainder[next_section:].lstrip("\n")
+    return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n\n" + tail.rstrip() + "\n"
+
+
 def upsert_task14_report(report_path: Path, oof: dict, sweep: list[dict], selection: dict, threshold_json: dict, test_res: dict) -> None:
     marker = "## Task 14 - Threshold tuning by business cost"
     section = render_task14_section(oof, sweep, selection, threshold_json, test_res)
     text = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
     if marker in text:
-        start = text.index(marker)
-        # preserve any later top-level task sections (e.g., Task 15)
-        next_task = text.find("\n## Task 15", start)
-        if next_task == -1:
-            text = text[:start].rstrip() + "\n\n" + section
-        else:
-            text = text[:start].rstrip() + "\n\n" + section + "\n\n" + text[next_task + 1:].lstrip("\n")
+        text = _replace_task_section(text, marker, section)
     else:
         insert_before = text.find("\n## Task 15")
         if insert_before != -1:

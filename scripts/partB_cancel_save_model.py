@@ -167,6 +167,8 @@ def render_task16_section(res: dict) -> str:
     lines = []
     lines.append("## Task 16 - Final classifier artefact")
     lines.append("")
+    lines.append("> Restoration note (2026-12-11): this section was reconstructed with the existing `render_task16_section()` helper after it was lost from the report by a Task 15 report-upsert bug. The official model was not retrained or overwritten. The serialization/reload, fresh-process and test-metric checks below were re-executed as inference-only checks against the unchanged 3595-byte artefact; the historical Task 16 evidence remains consistent with the frozen SHA-256.")
+    lines.append("")
     lines.append("### Final production classifier (frozen)")
     lines.append("")
     lines.append("- Selected classifier (Task 12, unchanged): `A_logreg_default` = `LogisticRegression()` (default params, `class_weight=None`), mean CV PR-AUC=0.265118297854. Threshold (Task 14, unchanged): `0.09` (`models/cancel_threshold.json`).")
@@ -223,13 +225,23 @@ def render_task16_section(res: dict) -> str:
     lines.append("")
     return "\n".join(lines)
 
+def _replace_task_section(text: str, marker: str, section: str) -> str:
+    """Replace one level-two task section while preserving later sections."""
+    start = text.index(marker)
+    remainder = text[start + len(marker):]
+    next_section = remainder.find("\n## ")
+    if next_section == -1:
+        return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n"
+    tail = remainder[next_section:].lstrip("\n")
+    return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n\n" + tail.rstrip() + "\n"
+
+
 def upsert_task16_report(report_path: Path, res: dict) -> None:
     marker = "## Task 16 - Final classifier artefact"
     section = render_task16_section(res)
     text = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
     if marker in text:
-        start = text.index(marker)
-        text = text[:start].rstrip() + "\n\n" + section
+        text = _replace_task_section(text, marker, section)
     else:
         text = text.rstrip() + "\n\n" + section
     report_path.write_text(text.rstrip() + "\n", encoding="utf-8")

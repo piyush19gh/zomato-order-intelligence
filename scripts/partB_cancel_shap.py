@@ -207,10 +207,16 @@ def make_business_sentence(case):
     parts = []
     for c in case["top3"][:2]:
         feat = c["original_feature"] or c["feature"]
-        val = c["original_value"] if c["original_value"] is not None else c["engineered_value"]
-        val_txt = f"transformed value {c['transformed_value']:.3f}" if val is None else (f"{val:.3f}" if isinstance(val, float) else str(val))
         arrow = "raised" if c["shap_value"] > 0 else "lowered"
-        parts.append(f"{feat}={val_txt} ({arrow} the XGBoost log-odds margin)")
+        if c["original_value"] is not None:
+            val = c["original_value"]
+            val_txt = f"{val:.3f}" if isinstance(val, float) else str(val)
+            parts.append(f"{feat}={val_txt} ({arrow} the XGBoost log-odds margin)")
+        else:
+            parts.append(
+                f"{feat} (original value missing; transformed feature value shown: "
+                f"{c['transformed_value']:.3f}) ({arrow} the XGBoost log-odds margin)"
+            )
     reason = "; ".join(parts)
     return f"For order {case['order_id']} (actual cancelled={case['actual_cancelled']}), the XGBoost explanation model assigned {direction} cancellation risk (p={case['xgb_predicted_probability']:.3f}) mainly because {reason}."
 
@@ -310,12 +316,23 @@ def render_task15_section(res):
     return "\n".join(lines)
 
 
+def _replace_task_section(text: str, marker: str, section: str) -> str:
+    """Replace one level-two task section while preserving later sections."""
+    start = text.index(marker)
+    remainder = text[start + len(marker):]
+    next_section = remainder.find("\n## ")
+    if next_section == -1:
+        return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n"
+    tail = remainder[next_section:].lstrip("\n")
+    return text[:start].rstrip() + "\n\n" + section.rstrip() + "\n\n" + tail.rstrip() + "\n"
+
+
 def upsert_task15_report(report_path: Path, res: dict) -> None:
     marker = "## Task 15 - Explanation with SHAP (XGBoost explanation model)"
     section = render_task15_section(res)
     text = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
     if marker in text:
-        text = text.split(marker)[0].rstrip() + "\n\n" + section
+        text = _replace_task_section(text, marker, section)
     else:
         text = text.rstrip() + "\n\n" + section
     report_path.write_text(text, encoding="utf-8")

@@ -714,7 +714,7 @@ Business explanation (median): For order 106399 (actual cancelled=0), the XGBoos
 | `num__rider_load` | -1.417234 | 0.000000 | -1.314823985100 | decreases cancellation-risk margin |
 | `num__promo_used` | 1.538005 | 1 | -0.986947238445 | decreases cancellation-risk margin |
 
-Business explanation (lowest): For order 104266 (actual cancelled=0), the XGBoost explanation model assigned low cancellation risk (p=0.004) mainly because avg_prep_min=30.900 (lowered the XGBoost log-odds margin); rider_load=0.000 (lowered the XGBoost log-odds margin).
+Business explanation (lowest): For order 104266 (actual cancelled=0), the XGBoost explanation model assigned low cancellation risk (p=0.004) mainly because avg_prep_min (original value missing; transformed feature value shown: 2.436) (lowered the XGBoost log-odds margin); rider_load=0.000 (lowered the XGBoost log-odds margin).
 
 ### Numerical additivity verification (all features)
 
@@ -750,4 +750,65 @@ Printed assertion results (additivity <=1e-4): 107570=PASS, 106399=PASS, 104266=
 ```powershell
 .\.venv\Scripts\python.exe scripts\partB_cancel_shap.py
 .\.venv\Scripts\python.exe tests\test_cancel_shap.py
+```
+
+## Task 16 - Final classifier artefact
+
+> Restoration note (2026-12-11): this section was reconstructed with the existing `render_task16_section()` helper after it was lost from the report by a Task 15 report-upsert bug. The official model was not retrained or overwritten. The serialization/reload, fresh-process and test-metric checks below were re-executed as inference-only checks against the unchanged 3595-byte artefact; the historical Task 16 evidence remains consistent with the frozen SHA-256.
+
+### Final production classifier (frozen)
+
+- Selected classifier (Task 12, unchanged): `A_logreg_default` = `LogisticRegression()` (default params, `class_weight=None`), mean CV PR-AUC=0.265118297854. Threshold (Task 14, unchanged): `0.09` (`models/cancel_threshold.json`).
+- XGBoost SHAP model (Task 15) is explanation-only and was not used/saved as production classifier.
+
+### Pipeline / fit
+
+- Built via Task 12 `build_pipeline('A_logreg_default', freq_counts)` and fit on full `data/train.csv` (9568 rows, cancelled target) only. No test fitting/tuning/threshold changes.
+- Pipeline steps: `features` = `FunctionTransformer(build_features, kw_args={'freq_counts': <frozen train dict>})` (train-only; 240 restaurant IDs; counts sum 9568; unseen restaurant_id -> 0) -> `preprocess` = median+StandardScaler numeric + most-frequent+OneHotEncoder(`drop='first'`, `handle_unknown='ignore'`) categorical -> `model` = `LogisticRegression()`.
+- Transformed feature count: 32 (expected drop-first count 32; verified). Forbidden features excluded.
+
+### Saved artefact
+
+- Official model: `models/cancel_pipeline.joblib` (fitted sklearn Pipeline via `joblib.dump(pipeline, path, compress=3)`).
+- Size: 3595 bytes (0.003428 MB), < 25 MB = True. SHA-256: `ba60682f4897088b5f53d241452978009713d20d7e29fe38ec725330d3e427ab`.
+- Security warning: **Never load a joblib or pickle model file from an untrusted source, because deserialization can execute arbitrary code.**
+
+### Threshold artefact / decision rule
+
+- Threshold JSON (unchanged, verified): `models/cancel_threshold.json` value=0.09; SHA-256 unchanged=True (76a79bcebfe86e5bae1255c6d9af6bf822968f50c1771718b171863b98d60f27).
+- Decision rule (external threshold): `cancel_probability = pipeline.predict_proba(raw_orders)[:, positive_class_index]`; `flag = (cancel_probability >= 0.09).astype(int)`. `positive_class_index` corresponds to class 1 (verified). `pipeline.predict()` is default 0.5 and is not the production 0.09 rule.
+
+### Serialization / reload verification (5 deterministic complete-input test rows)
+
+| order_id | actual cancelled | prob before | prob after | abs diff | flag@0.5 | flag@0.09 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100005 | 0 | 0.054064466631 | 0.054064466631 | 0.000e+00 | 0 | 0 |
+| 100006 | 0 | 0.008706604619 | 0.008706604619 | 0.000e+00 | 0 | 0 |
+| 100008 | 0 | 0.106352551059 | 0.106352551059 | 0.000e+00 | 0 | 1 |
+| 100014 | 0 | 0.013929562889 | 0.013929562889 | 0.000e+00 | 0 | 0 |
+| 100017 | 0 | 0.020040304337 | 0.020040304337 | 0.000e+00 | 0 | 0 |
+
+Max abs prob diff before/after reload: 0.000e+00 (<=1e-9). Fresh-process load/predict OK: True.
+
+### Reproduced test metrics (held-out test, 2392 rows)
+
+PR-AUC (positive-class probabilities): 0.329525
+
+| Operating point | TN | FP | FN | TP | precision | recall | f1 | total cost INR | cost/1000 INR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| threshold 0.50 | 2227 | 8 | 144 | 13 | 0.619048 | 0.082803 | 0.146067 | 17400.00 | 7274.247 |
+| threshold 0.09 | 1842 | 393 | 60 | 97 | 0.197959 | 0.617834 | 0.299845 | 13095.00 | 5474.498 |
+
+Cost reduction at 0.09 vs 0.5: 24.741% (test, reporting-only verification).
+
+### Stage 3 preprocessing handoff
+
+- Reuse fitted preprocessing from the saved Stage 2 pipeline (no refit): `pipe = joblib.load('models/cancel_pipeline.joblib')`; `prep = Pipeline(pipe.steps[:-1])`; `Xt = prep.transform(raw_df)` (or `pipe[:-1].transform(raw_df)`).
+- Verified transform-only extraction: train shape (9568, 32), test shape (2392, 32), finite values, row alignment preserved, feature names from `pipe.named_steps['preprocess'].get_feature_names_out()` (count 32).
+
+### Reproducibility (Task 16)
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partB_cancel_save_model.py
+.\.venv\Scripts\python.exe tests\test_cancel_saved_model.py
 ```
