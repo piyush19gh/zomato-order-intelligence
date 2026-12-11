@@ -20,3 +20,10 @@ imbalanced-learn==0.14.1
 
 # Part B Stage 2 Task 15: tree SHAP explanation (XGBoost explanation model only)
 shap==0.54.1
+
+# Part B Stage 3: neural-network challenger (CPU-only PyTorch, tasks 17-21).
+# The +cpu local version is published on the official PyTorch CPU index, so
+# install it with:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
+# Do not install CUDA, torchvision or torchaudio for this project.
+torch==2.15.0+cpu
