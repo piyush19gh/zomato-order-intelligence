@@ -1,0 +1,8 @@
+{
+  "threshold": 0.09,
+  "model": "LogisticRegression() [A_logreg_default]",
+  "selection_method": "training OOF business-cost minimization",
+  "false_negative_cost_inr": 120,
+  "false_positive_cost_inr": 15,
+  "oof_cost_per_1000": 5664.193143812709
+}

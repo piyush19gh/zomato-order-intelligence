@@ -17,3 +17,6 @@ xgboost==3.4.1
 
 # Part B Stage 2: cancellation-risk classification (resampling in CV)
 imbalanced-learn==0.14.1
+
+# Part B Stage 2 Task 15: tree SHAP explanation (XGBoost explanation model only)
+shap==0.54.1
