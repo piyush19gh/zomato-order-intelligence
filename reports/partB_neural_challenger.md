@@ -493,3 +493,246 @@ These two epochs are only a wiring/sanity demonstration. No final model selectio
 .\.venv\Scripts\python.exe scripts\partB_neural_training.py
 .\.venv\Scripts\python.exe tests\test_neural_training.py
 ```
+
+## Task 20 - Learning-rate scheduler, early stopping and checkpoint
+
+### Purpose and scope
+
+Task 20 runs one fresh full training experiment for the CancelMLP challenger using the approved Task 19 fitting/validation split, the Task 18 weighted loss and Adam optimiser, a cosine-annealing learning-rate scheduler, and validation PR-AUC early stopping. It saves the best-performing state dictionary as models/cancel_mlp.pt and verifies a fresh-model reload reproduces validation logits. It does not optimise a neural-network threshold, does not evaluate data/test.csv, and does not decide deployment.
+
+### Reused protocol (Tasks 17-19)
+
+| Item | Value |
+| --- | --- |
+| Architecture | CancelMLP: 32 -> 64 -> 32 -> 1 (BatchNorm before ReLU, raw logits) |
+| Trainable parameters | 4417 |
+| Initialisation | He/Kaiming normal for linear weights; zeros biases/BN shift; ones BN scale; seed 42 |
+| Loss | `BCEWithLogitsLoss(pos_weight from fitting labels only)` |
+| Fitting-derived `pos_weight` | `14.277445109780` (`7153/501`) |
+| Optimiser | Adam (`lr=0.001`, `weight_decay=0.0`, PyTorch defaults) |
+| Batch size / seed | 256 / 42 |
+| Device | CPU (`torch 2.15.0+cpu`) |
+| Split | Stratified 80/20 from `data/train.csv` only (`random_state=42`) |
+| Fitting rows | 7654 (7153 negative / 501 positive) |
+| Validation rows | 1914 (1789 negative / 125 positive) |
+| Preprocessing | Reused fitted Stage 2 preprocessing (`cancel_pipeline[:-1]`), no refit |
+| Fresh start | New seeded CancelMLP, fresh Adam, fresh seeded DataLoader; Task 19 demo weights not continued |
+
+Assignment-prescribed limitation (preserved): the reused Stage 2 preprocessing was fitted on the complete original training dataset before this split, so its fitted statistics include rows that now belong to the internal validation partition. The Task 20 neural training, fitting-derived `pos_weight`, scheduler, early-stopping decision, and checkpoint selection use only fitting/validation observations as specified; no preprocessing refit was performed.
+
+### Learning-rate scheduler
+
+Configuration: `torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=60, eta_min=0.00001)`. The initial learning rate is `0.001`.
+
+Why cosine annealing: it provides a smooth, deterministic decay from the initial learning rate to a small floor (`eta_min`) without needing validation-loss plateau heuristics or extra scheduler hyperparameters. This fits a short capped run (60 epochs) and makes the per-epoch learning-rate trajectory easy to audit.
+
+The learning rate used for each epoch is read directly from `optimizer.param_groups[0]['lr']` before training that epoch. `scheduler.step()` is called once after each completed epoch (after training/validation and early-stopping bookkeeping), never before `optimizer.step()`. The table records both the LR used during the epoch and the LR after the scheduler step.
+
+### Early stopping
+
+Configuration: monitor validation PR-AUC (`sklearn.metrics.average_precision_score`), mode `max`, patience `8` consecutive non-improving epochs, minimum delta `0.0`, maximum `60` epochs. Strict improvement requires `current_val_pr_auc > best_val_pr_auc`; ties count as non-improvement. When PR-AUC improves, the best epoch/score are recorded, an independent `copy.deepcopy(model.state_dict())` is stored (including BatchNorm buffers), and the patience counter resets to `0`. When it does not improve, the counter increments. Training stops when the patience counter reaches 8 or epoch 60 completes.
+
+### Epoch-by-epoch record
+
+| Epoch | Train loss | Val loss | Val PR-AUC | LR used | LR after scheduler | New best | No-improve count | Optimizer updates |
+| ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| 1 | 1.389689665038 | 1.235688751394 | 0.133769303679 | 0.0010000000 | 0.0009993216 | yes | 0 | 30 |
+| 2 | 1.142136913477 | 1.150802491102 | 0.189435366035 | 0.0009993216 | 0.0009972883 | yes | 0 | 30 |
+| 3 | 1.077443328856 | 1.120644932132 | 0.225403083719 | 0.0009972883 | 0.0009939057 | yes | 0 | 30 |
+| 4 | 1.038390851391 | 1.108390468166 | 0.238778177922 | 0.0009939057 | 0.0009891831 | yes | 0 | 30 |
+| 5 | 1.013694623883 | 1.103629892772 | 0.253413077004 | 0.0009891831 | 0.0009831333 | yes | 0 | 30 |
+| 6 | 0.990054751084 | 1.099849710706 | 0.260382399737 | 0.0009831333 | 0.0009757730 | yes | 0 | 30 |
+| 7 | 0.969268703697 | 1.102807738377 | 0.265444240189 | 0.0009757730 | 0.0009671223 | yes | 0 | 30 |
+| 8 | 0.953104057635 | 1.100343262016 | 0.268456999519 | 0.0009671223 | 0.0009572050 | yes | 0 | 30 |
+| 9 | 0.935780826424 | 1.111438467024 | 0.270751319307 | 0.0009572050 | 0.0009460482 | yes | 0 | 30 |
+| 10 | 0.926589311368 | 1.114035034877 | 0.272312229821 | 0.0009460482 | 0.0009336826 | yes | 0 | 30 |
+| 11 | 0.913966400383 | 1.118439456824 | 0.267650092012 | 0.0009336826 | 0.0009201419 |  | 1 | 30 |
+| 12 | 0.899935795833 | 1.129246888427 | 0.272285112399 | 0.0009201419 | 0.0009054634 |  | 2 | 30 |
+| 13 | 0.891665157743 | 1.131596852183 | 0.268583020438 | 0.0009054634 | 0.0008896873 |  | 3 | 30 |
+| 14 | 0.881008366443 | 1.140271580082 | 0.269831162995 | 0.0008896873 | 0.0008728567 |  | 4 | 30 |
+| 15 | 0.866484322512 | 1.139320668382 | 0.273680296881 | 0.0008728567 | 0.0008550179 | yes | 0 | 30 |
+| 16 | 0.856920853230 | 1.152963442489 | 0.265636725541 | 0.0008550179 | 0.0008362197 |  | 1 | 30 |
+| 17 | 0.853101580221 | 1.169240485164 | 0.270773258663 | 0.0008362197 | 0.0008165136 |  | 2 | 30 |
+| 18 | 0.836995362846 | 1.162663962026 | 0.270832158873 | 0.0008165136 | 0.0007959537 |  | 3 | 30 |
+| 19 | 0.832229762140 | 1.169343766249 | 0.265843261379 | 0.0007959537 | 0.0007745963 |  | 4 | 30 |
+| 20 | 0.823439734690 | 1.179706815766 | 0.273851080778 | 0.0007745963 | 0.0007525000 | yes | 0 | 30 |
+| 21 | 0.816614733902 | 1.183303628097 | 0.272677940339 | 0.0007525000 | 0.0007297253 |  | 1 | 30 |
+| 22 | 0.803009313160 | 1.192126736310 | 0.266646933559 | 0.0007297253 | 0.0007063346 |  | 2 | 30 |
+| 23 | 0.787399860440 | 1.197264445613 | 0.270398355762 | 0.0007063346 | 0.0006823921 |  | 3 | 30 |
+| 24 | 0.780234730505 | 1.211449624478 | 0.263546545874 | 0.0006823921 | 0.0006579634 |  | 4 | 30 |
+| 25 | 0.768885766896 | 1.217222631912 | 0.261146412194 | 0.0006579634 | 0.0006331154 |  | 5 | 30 |
+| 26 | 0.765910616206 | 1.227860531463 | 0.258319744089 | 0.0006331154 | 0.0006079163 |  | 6 | 30 |
+| 27 | 0.757436186176 | 1.243585990265 | 0.260977492936 | 0.0006079163 | 0.0005824351 |  | 7 | 30 |
+| 28 | 0.749750899776 | 1.233240165681 | 0.255149338667 | 0.0005824351 | 0.0005567416 |  | 8 | 30 |
+
+Epochs executed: **28**. Total optimizer updates: **840** (30 batches/epoch x 28 epochs). Every epoch processed all 7654 fitting observations and evaluated all 1914 validation observations.
+
+### Outcome
+
+| Item | Value |
+| --- | --- |
+| Best epoch | 20 |
+| Best validation PR-AUC | 0.273851080778 |
+| Final epoch executed | 28 |
+| Stopping reason | early_stopping_patience_exhausted |
+| Best-epoch train loss | 0.823439734690 |
+| Best-epoch val loss | 1.179706815766 |
+| Last-epoch train loss | 0.749750899776 |
+| Last-epoch val loss | 1.233240165681 |
+| Last-epoch val PR-AUC | 0.255149338667 |
+
+Early stopping triggered after 8 consecutive non-improving validation PR-AUC epochs; the 60-epoch cap was not the stopping reason.
+
+The selected checkpoint is the best-validation-PR-AUC epoch, not the final epoch. The best-state snapshot was deep-copied when the improvement occurred, so later training updates could not mutate it.
+
+### Checkpoint save and verification
+
+After training, the best state was restored into the model and `model.eval()` was set before saving:
+
+```python
+torch.save(model.state_dict(), "models/cancel_mlp.pt")
+```
+
+The checkpoint contains only the model `state_dict` (no full model object, optimizer, scheduler, or custom wrapper).
+
+| Check | Result |
+| --- | --- |
+| Checkpoint path | `models/cancel_mlp.pt` |
+| File size (bytes) | 24181 |
+| SHA-256 | `24188d9dd3302e9c36de733e3df636682aa108affd86e06e16f136476524c5b8` |
+| Best epoch saved | 20 |
+| Best validation PR-AUC (recorded) | 0.273851080778 |
+| Reference restored-model validation PR-AUC | 0.273851080778 |
+| Reloaded fresh-model validation PR-AUC | 0.273851080778 |
+| Reloaded parameter count | 4417 |
+| State-dict keys match architecture | True |
+| BatchNorm buffers restored | True |
+
+Fresh reload verification:
+
+```python
+fresh_model = CancelMLP(input_dim)
+state = torch.load("models/cancel_mlp.pt", map_location="cpu", weights_only=True)
+fresh_model.load_state_dict(state, strict=True)
+fresh_model.eval()
+# logits compared on all 1914 validation rows in stable order
+```
+
+| Logit comparison | Value |
+| --- | --- |
+| Reference logits shape | (1914, 1) |
+| Reloaded logits shape | (1914, 1) |
+| Validation rows compared | 1914 |
+| Maximum absolute logit difference | 0.000000000000e+00 |
+| Tolerance | 1e-6 |
+| Assertion passed | True |
+
+Reference logits were produced by the restored best model (not the last training-epoch model) over the full validation set in stable DataLoader order with `torch.no_grad()`.
+
+### Constraints and evidence
+
+- `data/test.csv` was not loaded or evaluated.
+- No neural-network threshold was selected; Task 21 handles test-set comparison/threshold decisions.
+- Official classical artefacts were not overwritten; their hashes are recorded below.
+- No README, Stage 2 scripts, or Stage 2 report sections were modified.
+
+### Frozen artefact integrity
+
+| Artefact | SHA-256 |
+| --- | --- |
+| `models/cancel_pipeline.joblib` | `ba60682f4897088b5f53d241452978009713d20d7e29fe38ec725330d3e427ab` |
+| `models/cancel_threshold.json` | `76a79bcebfe86e5bae1255c6d9af6bf822968f50c1771718b171863b98d60f27` |
+| `models/eta_pipeline.joblib` | `cb2dd05222c651efd9870bed6d27bf31aaacea364a1e95f82b6c6cee9de25dd0` |
+| `reports/partB_cancel_risk.md` (normalized LF) | `3bf40c3581c201057b5f5499e20ba930eda271cddb53dd8ab0b60e46f57a7386` |
+
+### Environment
+
+| Item | Value |
+| --- | --- |
+| Python | 3.12.10 |
+| PyTorch | 2.15.0+cpu |
+| NumPy | 2.5.5 |
+| pandas | 3.1.2 |
+| Device | cpu |
+
+### Reproducibility (Task 20)
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partB_neural_checkpoint.py
+.\.venv\Scripts\python.exe tests\test_neural_checkpoint.py
+```
+
+## Task 21 - Final model comparison and recommendation
+
+### Purpose and scope
+
+Task 21 compares the frozen Stage 2 classical cancellation model and the frozen Task 20 neural checkpoint on the same held-out test set. No model was retrained. The neural decision threshold was selected by the Stage 2 business-cost rule on the Task 19/20 validation split only, then frozen before loading `data/test.csv`.
+
+### Frozen inputs
+
+| Item | Value |
+| --- | --- |
+| Classical model | `models/cancel_pipeline.joblib` (SHA-256 `ba60682f4897088b5f53d241452978009713d20d7e29fe38ec725330d3e427ab`) |
+| Classical threshold (frozen) | `0.09` (from `models/cancel_threshold.json`, unchanged) |
+| Neural checkpoint | `models/cancel_mlp.pt` (SHA-256 `24188d9dd3302e9c36de733e3df636682aa108affd86e06e16f136476524c5b8`) |
+| Neural checkpoint size | `24181` bytes |
+| Neural load | `torch.load(..., map_location='cpu', weights_only=True)`, `strict=True`, `eval()`, `torch.no_grad()` |
+| Validation split | Exact Task 19/20 stratified split (`random_state=42`, 1914 rows: 1789 neg / 125 pos) |
+| Test set | `data/test.csv` (2392 rows: 2235 neg / 157 pos), same rows for both models |
+
+### Neural threshold selection (validation only)
+
+Validation probabilities were generated from raw logits via sigmoid using the frozen best Task 20 checkpoint. Validation PR-AUC reproduction check:
+
+- Task 20 best validation PR-AUC: `0.273851080778`
+- Reproduced validation PR-AUC (this run): `0.273851080778`
+- Absolute difference: `6.217248937901e-15`
+
+Cost rule (same as Stage 2): threshold candidates `0.05..0.95` step `0.01` (91 candidates); positive prediction when `probability >= threshold`; `total_cost = 120*FN + 15*FP`; `cost_per_1000 = total_cost / n * 1000`; select minimum unrounded cost; break exact ties by lowest threshold.
+
+| Candidate/check | Threshold | Val total cost (INR) | Val cost per 1000 (INR) | Precision | Recall | FP | FN |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reference 0.50 | 0.50 | 11880.000000 | 6206.896552 | 0.164733 | 0.568000 | 360 | 54 |
+| Neighbor | 0.60 | 11325.000000 | 5916.927900 | 0.200658 | 0.488000 | 243 | 64 |
+| Selected (min cost) | 0.61 | 11130.000000 | 5815.047022 | 0.209622 | 0.488000 | 230 | 64 |
+| Neighbor | 0.62 | 11265.000000 | 5885.579937 | 0.209220 | 0.472000 | 223 | 66 |
+
+Selected neural threshold: **0.61** (minimum unrounded validation cost). Tied minimum-cost thresholds: 0.61.
+
+The same validation partition was used earlier for neural checkpoint selection and is reused here for neural threshold selection; this can make validation-cost estimates slightly optimistic. The test set was not used for neural threshold selection.
+
+### Final held-out test comparison (same 2392 rows)
+
+| Model | Threshold | Test PR-AUC | Recall | Precision | Cost / 1000 orders (INR) | TN | FP | FN | TP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LogisticRegression() [A_logreg_default] | 0.09 | 0.329525204720 | 0.617834 | 0.197959 | 5474.498328 | 1842 | 393 | 60 | 97 |
+| CancelMLP (best checkpoint, Task 20) | 0.61 | 0.283158904178 | 0.535032 | 0.213740 | 5599.916388 | 1926 | 309 | 73 | 84 |
+
+### Cost difference (neural - classical)
+
+- Absolute difference: `125.418060` INR per 1000 orders (positive means neural is more expensive).
+- Percentage difference vs classical: `2.290951%`.
+
+### Classical reference verification
+
+The frozen classical pipeline + frozen 0.09 threshold reproduced the expected Task 16/Stage 2 held-out reference metrics (PR-AUC 0.329525204720, recall 0.617834, precision 0.197959, TN=1842 FP=393 FN=60 TP=97, total cost INR 13095.000000, cost/1000 INR 5474.498327759197).
+
+### Limitations
+
+- The neural threshold was selected on the same validation partition used for checkpoint selection (validation optimism risk).
+- The reused Stage 2 preprocessing was fit on the full original training set before the Task 19/20 split (documented Task 19 limitation).
+- No retraining, hyperparameter tuning, or test-set threshold tuning was performed in Task 21.
+- The classical threshold JSON and serving artifacts were not changed.
+
+### Deployment recommendation (<=150 words)
+
+Serve the classical logistic-regression pipeline (threshold 0.09) as the production cancellation model. On the same 2,392 held-out test orders it delivered higher PR-AUC (0.329525 vs 0.283159) and higher recall (0.617834 vs 0.535032), while the neural model had higher precision (0.213740 vs 0.197959) but lower PR-AUC/recall and higher operating cost (5599.916 vs 5474.498 INR per 1,000; +2.29%). Because missed cancellations are costlier, the logistic model's better recall and lower business cost outweigh the neural precision gain. It is also more interpretable (linear coefficients/odds effects on engineered features) and cheaper to operate/monitor than a PyTorch checkpoint. Keep the neural checkpoint as a documented challenger; do not replace serving artifacts without future validated gain.
+
+*Recommendation word count: 111 words.*
+
+### Reproducibility (Task 21)
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partB_neural_comparison.py
+.\.venv\Scripts\python.exe tests\test_neural_comparison.py
+```

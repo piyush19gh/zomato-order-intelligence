@@ -38,11 +38,20 @@ training epoch with the required five-step loop, and evaluate validation loss
 and PR-AUC without gradient tracking. They do not perform final 60-epoch
 training, early stopping, threshold optimisation, checkpoint saving or test-set
 evaluation.
+
+Task 20 additions
+-----------------
+Reusable helpers build the cosine-annealing scheduler, track early stopping on
+validation PR-AUC, preserve an independent best-model state, and reload a saved
+state dictionary into a fresh model for checkpoint verification. They do not
+perform final threshold optimisation or test-set evaluation.
 """
 
 from __future__ import annotations
 
+import copy
 import math
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -139,6 +148,172 @@ def build_adam_optimizer(
         lr=float(lr),
         weight_decay=float(weight_decay),
     )
+
+
+def get_learning_rate(optimizer: torch.optim.Optimizer) -> float:
+    """Return the current learning rate from the optimizer."""
+    if not isinstance(optimizer, torch.optim.Optimizer):
+        raise TypeError("optimizer must be a torch.optim.Optimizer")
+    if not optimizer.param_groups:
+        raise ValueError("optimizer has no parameter groups")
+    return float(optimizer.param_groups[0]["lr"])
+
+
+def build_cosine_scheduler(
+    optimizer: torch.optim.Optimizer,
+    t_max: int = 60,
+    eta_min: float = 0.00001,
+) -> torch.optim.lr_scheduler.CosineAnnealingLR:
+    """Build the Task 20 cosine annealing learning-rate scheduler."""
+    if not isinstance(optimizer, torch.optim.Optimizer):
+        raise TypeError("optimizer must be a torch.optim.Optimizer")
+    if int(t_max) <= 0:
+        raise ValueError("t_max must be a positive integer")
+    if not math.isfinite(float(eta_min)) or float(eta_min) < 0:
+        raise ValueError("eta_min must be finite and non-negative")
+    return torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer,
+        T_max=int(t_max),
+        eta_min=float(eta_min),
+    )
+
+
+def clone_model_state(model: nn.Module) -> dict[str, torch.Tensor]:
+    """Deep-copy a model state dict, including BatchNorm buffers."""
+    if not isinstance(model, nn.Module):
+        raise TypeError("model must be a torch.nn.Module")
+    return copy.deepcopy(model.state_dict())
+
+
+class EarlyStoppingPRAUC:
+    """Track best validation PR-AUC and stop after patience non-improvements."""
+
+    def __init__(self, patience: int = 8, min_delta: float = 0.0, mode: str = "max") -> None:
+        if int(patience) < 0:
+            raise ValueError("patience must be non-negative")
+        if not math.isfinite(float(min_delta)) or float(min_delta) < 0:
+            raise ValueError("min_delta must be finite and non-negative")
+        if mode != "max":
+            raise ValueError("mode must be 'max' for PR-AUC monitoring")
+        self.patience = int(patience)
+        self.min_delta = float(min_delta)
+        self.mode = mode
+        self.best_score: float | None = None
+        self.best_epoch: int | None = None
+        self.best_state: dict[str, torch.Tensor] | None = None
+        self.epochs_without_improvement = 0
+        self.stopped = False
+        self.stop_epoch: int | None = None
+
+    def is_improvement(self, score: float) -> bool:
+        score = float(score)
+        if not math.isfinite(score):
+            raise ValueError("score must be finite")
+        if self.best_score is None:
+            return True
+        return score > (self.best_score + self.min_delta)
+
+    def step(self, score: float, epoch: int, model: nn.Module) -> dict:
+        """Update early-stopping state after an epoch's validation metric."""
+        if not isinstance(model, nn.Module):
+            raise TypeError("model must be a torch.nn.Module")
+        epoch = int(epoch)
+        if epoch <= 0:
+            raise ValueError("epoch must be positive")
+        improved = self.is_improvement(score)
+        if improved:
+            self.best_score = float(score)
+            self.best_epoch = epoch
+            self.best_state = clone_model_state(model)
+            self.epochs_without_improvement = 0
+        else:
+            self.epochs_without_improvement += 1
+        should_stop = self.epochs_without_improvement >= self.patience and self.patience > 0
+        if should_stop:
+            self.stopped = True
+            self.stop_epoch = epoch
+        return {
+            "epoch": epoch,
+            "score": float(score),
+            "best_score": float(self.best_score) if self.best_score is not None else None,
+            "best_epoch": self.best_epoch,
+            "improved": improved,
+            "epochs_without_improvement": self.epochs_without_improvement,
+            "patience": self.patience,
+            "should_stop": should_stop,
+        }
+
+
+def restore_best_state(model: nn.Module, state: dict[str, torch.Tensor], strict: bool = True) -> nn.Module:
+    """Restore a copied state dict into a model and return it in eval mode."""
+    if not isinstance(model, nn.Module):
+        raise TypeError("model must be a torch.nn.Module")
+    if not isinstance(state, dict):
+        raise TypeError("state must be a state_dict dictionary")
+    model.load_state_dict(state, strict=strict)
+    model.eval()
+    return model
+
+
+def predict_logits(
+    model: nn.Module,
+    dataloader: DataLoader,
+    device: str | torch.device = "cpu",
+) -> np.ndarray:
+    """Collect raw logits in dataloader order without gradient tracking."""
+    if not isinstance(model, nn.Module):
+        raise TypeError("model must be a torch.nn.Module")
+    if not isinstance(dataloader, DataLoader):
+        raise TypeError("dataloader must be a torch.utils.data.DataLoader")
+    model.eval()
+    device = torch.device(device)
+    chunks: list[np.ndarray] = []
+    with torch.no_grad():
+        for batch in dataloader:
+            x_batch = batch[0] if isinstance(batch, (tuple, list)) else batch
+            if not isinstance(x_batch, torch.Tensor):
+                raise TypeError("dataloader batch features must be a torch.Tensor")
+            x_batch = x_batch.to(device=device, dtype=torch.float32)
+            logits = model(x_batch)
+            if logits.ndim == 1:
+                logits = logits.unsqueeze(1)
+            if logits.shape[1] != 1:
+                raise ValueError("model must return a single logit per observation")
+            chunks.append(logits.detach().cpu().numpy().astype(np.float32))
+    if not chunks:
+        raise ValueError("dataloader produced no batches")
+    logits_all = np.concatenate(chunks, axis=0)
+    if not np.isfinite(logits_all).all():
+        raise ValueError("predicted logits contain NaN or infinity")
+    return logits_all
+
+
+def save_model_state_dict(model: nn.Module, path: str | Path) -> Path:
+    """Save a model state dict only."""
+    if not isinstance(model, nn.Module):
+        raise TypeError("model must be a torch.nn.Module")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), str(path))
+    return path
+
+
+def load_model_state_dict(
+    model: nn.Module,
+    path: str | Path,
+    device: str | torch.device = "cpu",
+    strict: bool = True,
+) -> nn.Module:
+    """Load a state dict into a fresh model using safe PyTorch loading."""
+    if not isinstance(model, nn.Module):
+        raise TypeError("model must be a torch.nn.Module")
+    state = torch.load(str(path), map_location=torch.device(device), weights_only=True)
+    if not isinstance(state, dict):
+        raise ValueError("checkpoint must contain a state_dict dictionary")
+    model.load_state_dict(state, strict=strict)
+    model.eval()
+    return model
+
 
 
 def create_stratified_validation_split(
@@ -392,6 +567,7 @@ def evaluate(
     batch_count = 0
     probs_all: list[np.ndarray] = []
     targets_all: list[np.ndarray] = []
+    logits_all: list[np.ndarray] = []
     device = torch.device(device)
 
     with torch.no_grad():
@@ -413,10 +589,12 @@ def evaluate(
             probs = torch.sigmoid(logits)
             if not torch.isfinite(probs).all():
                 raise ValueError("validation probabilities are not finite")
+            logits_np = logits.detach().cpu().numpy().reshape(-1, 1).astype(np.float32)
             probs_np = probs.detach().cpu().numpy().reshape(-1)
             targets_np = y_batch.detach().cpu().numpy().reshape(-1)
             if np.any((probs_np < 0.0) | (probs_np > 1.0)):
                 raise ValueError("validation probabilities must be in [0, 1]")
+            logits_all.append(logits_np)
             probs_all.append(probs_np)
             targets_all.append(targets_np)
 
@@ -427,9 +605,10 @@ def evaluate(
     if total_examples == 0:
         raise ValueError("dataloader produced no batches")
 
+    logits_flat = np.concatenate(logits_all, axis=0)
     probs_flat = np.concatenate(probs_all)
     targets_flat = np.concatenate(targets_all)
-    if probs_flat.shape[0] != targets_flat.shape[0]:
+    if probs_flat.shape[0] != targets_flat.shape[0] or logits_flat.shape[0] != targets_flat.shape[0]:
         raise ValueError("probability/target alignment mismatch")
     if not np.isin(targets_flat, [0.0, 1.0]).all():
         raise ValueError("validation targets must be binary")
@@ -442,6 +621,7 @@ def evaluate(
         "pr_auc": pr_auc,
         "examples": total_examples,
         "batch_count": batch_count,
+        "logits": logits_flat,
         "probabilities": probs_flat,
         "targets": targets_flat,
     }
