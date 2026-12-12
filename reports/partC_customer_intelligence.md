@@ -184,3 +184,110 @@ All 11,960 combined orders received a prediction from each method. Ground truth 
 .\.venv\Scripts\python.exe scripts\partC_anomaly_detection.py
 .\.venv\Scripts\python.exe tests\test_anomaly_detection.py
 ```
+
+## Task 4 - Sensitivity and limits
+
+### Isolation Forest contamination sensitivity
+
+- Reused Task 3 combined median-imputed dataset (11960 cleaned orders), same order-ID alignment, same 120-ID truth evaluation, and exact 5 features: `items, order_value_inr, distance_km, prep_time_min, rider_load`.
+- Fixed settings unchanged from Task 3 except contamination: `n_estimators=100, random_state=42`.
+- No additional contamination candidates were run and ground truth was not used for tuning.
+
+| Contamination | Flagged count | True positives | False positives | False negatives | Precision | Recall | F1 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.005 | 60 | 60 | 0 | 60 | 1.000000000000 | 0.500000000000 | 0.666666666667 |
+| 0.010 | 120 | 117 | 3 | 3 | 0.975000000000 | 0.975000000000 | 0.975000000000 |
+| 0.020 | 240 | 120 | 120 | 0 | 0.500000000000 | 1.000000000000 | 0.666666666667 |
+
+### 0.01 reproduction check
+
+- Contamination 0.01 reproduces Task 3: Flagged=120, TP=117, FP=3, FN=3, Precision=0.975000000000, Recall=0.975000000000, F1=0.975000000000 (sklearn metric match=True).
+
+### Deployment recommendation
+
+Deploy Isolation Forest (contamination 0.01, seed 42) as the primary anomaly screen, with IQR as a transparent rule-based audit. On 11,960 combined cleaned orders (120 truth anomalies), IF flags 120 (TP 117, FP 3, FN 3; precision/recall/F1 0.975) while IQR flags 156 (TP 120, FP 36, FN 0; F1 0.8696) and Z-score flags 120 (TP 120, FP 0; F1 1.0). Strong skew and extreme values can inflate mean/std and mask Z-score outliers; Part A shows strong original skewness (10.577801), but observed Z-score masking is not present here (it still catches all 120). Perfect recovery of these synthetic injected anomalies does not prove real-world generalization, so monitor drift and review alerts.
+
+Word count: 110
+
+### Reproducibility
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partC_anomaly_detection.py
+.\.venv\Scripts\python.exe tests\test_anomaly_detection.py
+```
+
+## Task 5 - Item-based collaborative filtering
+
+### Dataset and sparsity
+
+- `data/interactions.csv` verified: 19694 rating rows, 2996 unique users, 80 unique restaurants, rating range 1-5, missing values 0, duplicate user-item pairs 0.
+- Full user-restaurant matrix dimensions: **2996 users x 80 restaurants = 239680 possible interactions**.
+- Observed ratings (unique user-item pairs): **19694**. Missing entries: **219986**.
+- Sparsity = 1 - observed / (users * restaurants) = 1 - 19694 / 239680 = **0.917832109479** (91.783211%).
+- `interactions.user_id` was not joined to `customers.customer_id` (different identifier spaces).
+
+### Split and evaluation protocol
+
+- Individual ratings held out with `train_test_split(test_size=0.2, random_state=42, shuffle=True)` on the original input order (no pre-sort).
+- Split sizes: train=15755 ratings (79.9990%), test=3939 ratings (20.0010%). Index overlap=0; train+test index union covers all rows=True.
+- User-restaurant matrix built from training ratings only. User means and global training mean computed from training ratings only. Similarities fit on training only and used for both RMSE calculations.
+- Each user's mean was subtracted from that user's observed training ratings (mean-centering). Unrated entries were represented as 0 in the centered matrix, with a separate observed-rating mask retained; missing ratings were not treated as actual zero-star ratings.
+- Item-item cosine similarity computed between centered restaurant columns (`sklearn.metrics.pairwise.cosine_similarity` on item vectors).
+
+### Prediction rule (exact)
+
+- For user *u* and target restaurant *i*: consider restaurants rated by *u* in training excluding *i*; keep strictly positive cosine similarities; select at most 10 neighbours by descending similarity, tie-broken by smaller `restaurant_id`.
+- Predict `user_mean_u + sum(sim(i,j) * (r_u,j - user_mean_u)) / sum(abs(sim(i,j)))` over selected neighbours.
+- Fallbacks: if no positive-similarity neighbour exists, return the user's training mean; if the user has no training ratings, return the global training mean.
+- No rating clipping, no similarity shrinkage, no tuning, no alternative model.
+
+### Held-out RMSE comparison
+
+| Predictor | RMSE |
+| --- | ---: |
+| Global training-mean baseline | 1.175104761817 |
+| Item-based collaborative filtering | 1.005450194171 |
+
+- Absolute RMSE improvement (global - item-based): **0.169654567646** (14.437399% relative to global baseline). Item-based below global mean: **True**.
+- Interpretation: the matrix is very sparse (only 8.217290% of user-restaurant pairs observed), so most users rate few restaurants and collaborative signal is limited; still, positive item-item cosine neighbours from co-rated patterns provide person-specific signal beyond one global average, yielding a lower RMSE.
+
+### Final top-5 recommendations (refit on all ratings)
+
+- After evaluation, user means and item-item similarities were refit on ALL ratings in `interactions.csv`. Recommendations exclude every restaurant already rated by that user anywhere in the original dataset. Ranking: predicted rating rounded to 6 decimals descending, tie-broken by smaller `restaurant_id`.
+
+#### User 1
+
+| Rank | Restaurant ID | Predicted rating (6 dp) |
+| ---: | ---: | ---: |
+| 1 | 71 | 2.469076 |
+| 2 | 58 | 2.343936 |
+| 3 | 56 | 2.288605 |
+| 4 | 46 | 2.282392 |
+| 5 | 6 | 2.278685 |
+
+#### User 2
+
+| Rank | Restaurant ID | Predicted rating (6 dp) |
+| ---: | ---: | ---: |
+| 1 | 42 | 4.781524 |
+| 2 | 68 | 4.723649 |
+| 3 | 10 | 4.698831 |
+| 4 | 8 | 4.680101 |
+| 5 | 59 | 4.644614 |
+
+#### User 3
+
+| Rank | Restaurant ID | Predicted rating (6 dp) |
+| ---: | ---: | ---: |
+| 1 | 1 | 4.000000 |
+| 2 | 11 | 4.000000 |
+| 3 | 12 | 4.000000 |
+| 4 | 13 | 4.000000 |
+| 5 | 14 | 4.000000 |
+
+### Reproducibility
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partC_recommender.py
+.\.venv\Scripts\python.exe tests\test_recommender.py
+```
