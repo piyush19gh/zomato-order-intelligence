@@ -1,0 +1,468 @@
+{
+  "meta": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sample_n": 100,
+    "sample_seed": 42,
+    "max_new_tokens": 48,
+    "dataset_sha256": "11f7b91679eee4b7e5743a83d68dad34a5d821a89e4f4fd7742bbb11409ebac4",
+    "zero_prompt_sha256": "6610a3e7ba7618d7c2678ae73281bade3f8dbbad7927fa729a97086a3fe841f8",
+    "few_prompt_sha256": "f1b3266c670c485a5319c603fec8af7dbae27d3bc1dc06a13fd4d0a75c7f5d50",
+    "eval_ticket_ids": [
+      111,
+      420,
+      566,
+      78,
+      182,
+      285,
+      11,
+      470,
+      79,
+      350,
+      56,
+      119,
+      110,
+      589,
+      370,
+      235,
+      31,
+      213,
+      185,
+      87,
+      3,
+      588,
+      536,
+      597,
+      369,
+      540,
+      73,
+      136,
+      557,
+      438,
+      596,
+      164,
+      83,
+      258,
+      193,
+      454,
+      133,
+      516,
+      442,
+      276,
+      365,
+      30,
+      507,
+      571,
+      25,
+      183,
+      474,
+      105,
+      64,
+      491,
+      246,
+      249,
+      102,
+      556,
+      592,
+      357,
+      210,
+      166,
+      138,
+      196,
+      77,
+      177,
+      330,
+      537,
+      549,
+      71,
+      562,
+      590,
+      82,
+      317,
+      305,
+      7,
+      424,
+      375,
+      430,
+      538,
+      313,
+      239,
+      560,
+      433,
+      287,
+      427,
+      599,
+      362,
+      74,
+      40,
+      156,
+      219,
+      371,
+      211,
+      236,
+      547,
+      61,
+      301,
+      260,
+      281,
+      229,
+      12,
+      413,
+      84
+    ],
+    "eval_text_sha256": "804dec6384402fc100fb8abbdbae61647e7752052d508f4eb0301fea411235a5",
+    "few_shot_examples": [
+      {
+        "category": "delivery_delay",
+        "text": "food arrived after an hour this is the third time",
+        "ticket_id": 21
+      },
+      {
+        "category": "refund",
+        "text": "how do I get a refund for cancelled order very disappointed",
+        "ticket_id": 19
+      },
+      {
+        "category": "wrong_item",
+        "text": "received a different dish",
+        "ticket_id": 2
+      },
+      {
+        "category": "payment_failure",
+        "text": "money was deducted but order failed this is the third time",
+        "ticket_id": 4
+      },
+      {
+        "category": "food_quality",
+        "text": "biryani tasted bad and smelled off please help",
+        "ticket_id": 5
+      },
+      {
+        "category": "account",
+        "text": "want to delete my account please help",
+        "ticket_id": 8
+      }
+    ],
+    "labels": [
+      "delivery_delay",
+      "refund",
+      "wrong_item",
+      "payment_failure",
+      "food_quality",
+      "account"
+    ],
+    "hardware": {
+      "cpu_name": "13th Gen Intel(R) Core(TM) i7-13700HX",
+      "logical_processors": 24,
+      "physical_cores": 16,
+      "os": "Windows-11-10.0.26300-SP0",
+      "ram_installed_gb": 15.714714050292969,
+      "ram_available_gb": 5.74932861328125,
+      "disk_free_gb": 176.21123123168945,
+      "python_version": "3.12.10",
+      "torch_version": "2.15.0+cpu",
+      "transformers_version": "5.27.1"
+    },
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "dtype": "float32",
+    "device": "cpu",
+    "cpu_threads": 4,
+    "load_seconds": 5.2114447000003565,
+    "parameter_count": 494032768,
+    "approx_parameter_memory_mb": 1884.58544921875,
+    "transformers_version": "5.27.1",
+    "torch_version": "2.15.0+cpu"
+  },
+  "smoke": {},
+  "metrics_zero_shot": {
+    "prompt_name": "zero_shot",
+    "n": 100,
+    "correct": 53,
+    "accuracy": 0.53,
+    "invalid_count": 6,
+    "invalid_rate": 0.06,
+    "confusion_matrix": {
+      "delivery_delay": {
+        "delivery_delay": 16,
+        "refund": 0,
+        "wrong_item": 0,
+        "payment_failure": 2,
+        "food_quality": 0,
+        "account": 0
+      },
+      "refund": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 0,
+        "payment_failure": 13,
+        "food_quality": 0,
+        "account": 0
+      },
+      "wrong_item": {
+        "delivery_delay": 3,
+        "refund": 0,
+        "wrong_item": 14,
+        "payment_failure": 0,
+        "food_quality": 0,
+        "account": 0
+      },
+      "payment_failure": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 0,
+        "payment_failure": 18,
+        "food_quality": 0,
+        "account": 0
+      },
+      "food_quality": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 15,
+        "payment_failure": 0,
+        "food_quality": 0,
+        "account": 0
+      },
+      "account": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 0,
+        "payment_failure": 8,
+        "food_quality": 0,
+        "account": 5
+      }
+    },
+    "invalid_by_true_class": {
+      "delivery_delay": 0,
+      "refund": 0,
+      "wrong_item": 1,
+      "payment_failure": 5,
+      "food_quality": 0,
+      "account": 0
+    },
+    "per_class": {
+      "delivery_delay": {
+        "support": 18,
+        "tp": 16,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.8421052631578947,
+        "recall": 0.8888888888888888,
+        "invalid": 0
+      },
+      "refund": {
+        "support": 13,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "precision": 0.0,
+        "recall": 0.0,
+        "invalid": 0
+      },
+      "wrong_item": {
+        "support": 18,
+        "tp": 14,
+        "fp": 15,
+        "fn": 4,
+        "precision": 0.4827586206896552,
+        "recall": 0.7777777777777778,
+        "invalid": 1
+      },
+      "payment_failure": {
+        "support": 23,
+        "tp": 18,
+        "fp": 23,
+        "fn": 5,
+        "precision": 0.43902439024390244,
+        "recall": 0.782608695652174,
+        "invalid": 5
+      },
+      "food_quality": {
+        "support": 15,
+        "tp": 0,
+        "fp": 0,
+        "fn": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "invalid": 0
+      },
+      "account": {
+        "support": 13,
+        "tp": 5,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.38461538461538464,
+        "invalid": 0
+      }
+    },
+    "labels": [
+      "delivery_delay",
+      "refund",
+      "wrong_item",
+      "payment_failure",
+      "food_quality",
+      "account"
+    ]
+  },
+  "metrics_few_shot": {
+    "prompt_name": "few_shot",
+    "n": 100,
+    "correct": 80,
+    "accuracy": 0.8,
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "confusion_matrix": {
+      "delivery_delay": {
+        "delivery_delay": 11,
+        "refund": 0,
+        "wrong_item": 1,
+        "payment_failure": 2,
+        "food_quality": 0,
+        "account": 4
+      },
+      "refund": {
+        "delivery_delay": 0,
+        "refund": 7,
+        "wrong_item": 0,
+        "payment_failure": 6,
+        "food_quality": 0,
+        "account": 0
+      },
+      "wrong_item": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 18,
+        "payment_failure": 0,
+        "food_quality": 0,
+        "account": 0
+      },
+      "payment_failure": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 0,
+        "payment_failure": 23,
+        "food_quality": 0,
+        "account": 0
+      },
+      "food_quality": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 5,
+        "payment_failure": 0,
+        "food_quality": 10,
+        "account": 0
+      },
+      "account": {
+        "delivery_delay": 0,
+        "refund": 0,
+        "wrong_item": 0,
+        "payment_failure": 2,
+        "food_quality": 0,
+        "account": 11
+      }
+    },
+    "invalid_by_true_class": {
+      "delivery_delay": 0,
+      "refund": 0,
+      "wrong_item": 0,
+      "payment_failure": 0,
+      "food_quality": 0,
+      "account": 0
+    },
+    "per_class": {
+      "delivery_delay": {
+        "support": 18,
+        "tp": 11,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.6111111111111112,
+        "invalid": 0
+      },
+      "refund": {
+        "support": 13,
+        "tp": 7,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5384615384615384,
+        "invalid": 0
+      },
+      "wrong_item": {
+        "support": 18,
+        "tp": 18,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "invalid": 0
+      },
+      "payment_failure": {
+        "support": 23,
+        "tp": 23,
+        "fp": 10,
+        "fn": 0,
+        "precision": 0.696969696969697,
+        "recall": 1.0,
+        "invalid": 0
+      },
+      "food_quality": {
+        "support": 15,
+        "tp": 10,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "invalid": 0
+      },
+      "account": {
+        "support": 13,
+        "tp": 11,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.7333333333333333,
+        "recall": 0.8461538461538461,
+        "invalid": 0
+      }
+    },
+    "labels": [
+      "delivery_delay",
+      "refund",
+      "wrong_item",
+      "payment_failure",
+      "food_quality",
+      "account"
+    ]
+  },
+  "examples": [
+    {
+      "category": "delivery_delay",
+      "text": "food arrived after an hour this is the third time",
+      "ticket_id": 21
+    },
+    {
+      "category": "refund",
+      "text": "how do I get a refund for cancelled order very disappointed",
+      "ticket_id": 19
+    },
+    {
+      "category": "wrong_item",
+      "text": "received a different dish",
+      "ticket_id": 2
+    },
+    {
+      "category": "payment_failure",
+      "text": "money was deducted but order failed this is the third time",
+      "ticket_id": 4
+    },
+    {
+      "category": "food_quality",
+      "text": "biryani tasted bad and smelled off please help",
+      "ticket_id": 5
+    },
+    {
+      "category": "account",
+      "text": "want to delete my account please help",
+      "ticket_id": 8
+    }
+  ]
+}

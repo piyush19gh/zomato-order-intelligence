@@ -1,0 +1,230 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any, Callable
+
+from app.retrieval import (
+    RETRIEVE_TOP_K,
+    RRF_K,
+    bm25_search,
+    build_bm25_index,
+    dense_search,
+    load_policy_corpus,
+    open_collection,
+    reciprocal_rank_fusion,
+    rerank_with_cross_encoder,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+THRESHOLD_PATH = ROOT / "models" / "rag_threshold.json"
+PROMPT_PATH = ROOT / "prompts" / "rag_answer.txt"
+
+REFUSAL_TEXT = "I don't have information about that. Please contact support."
+CONTEXT_TOP_K = 3
+DEFAULT_MAX_NEW_TOKENS = 128
+
+_ABSTENTION_PATTERNS = [
+    r"i\s+do\s+not\s+know",
+    r"i\s+don't\s+know",
+    r"i\s+do\s+not\s+have\s+information",
+    r"i\s+don't\s+have\s+information",
+    r"i\s+do\s+not\s+have\s+access\s+to\s+(?:that\s+)?information",
+    r"i\s+don't\s+have\s+access\s+to\s+(?:that\s+)?information",
+    r"do\s+not\s+have\s+(?:that|this|any)\s+information",
+    r"don't\s+have\s+(?:that|this|any)\s+information",
+    r"not\s+(?:available|mentioned|provided|covered)\s+in\s+the\s+(?:context|polic)",
+    r"is\s+not\s+in\s+the\s+context",
+    r"cannot\s+(?:answer|help\s+with)\b",
+    r"can't\s+(?:answer|help\s+with)\b",
+    r"cannot\s+provide\s+an?\s+answer",
+    r"can't\s+provide\s+an?\s+answer",
+    r"unable\s+to\s+answer",
+    r"no\s+information\s+(?:about|on|available)",
+    r"(?:does|do)\s+not\s+contain\s+any\s+information",
+    r"doesn't\s+contain\s+any\s+information",
+    r"not\s+contain\s+information",
+]
+_ABSTENTION_RE = re.compile("|".join(_ABSTENTION_PATTERNS), re.IGNORECASE)
+
+
+def load_prompt_template(path: Path = PROMPT_PATH) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def load_threshold_config(path: Path = THRESHOLD_PATH) -> dict[str, Any]:
+    if not path.exists():
+        raise FileNotFoundError(f"threshold config not found: {path}; run scripts/partD_rag_eval.py first")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def threshold_decision(similarity: float | None, threshold: float) -> str:
+    """Refuse only when similarity is strictly below the threshold; equality passes."""
+    if similarity is None:
+        return "refuse"
+    return "pass" if float(similarity) >= float(threshold) else "refuse"
+
+
+def is_explicit_abstention(text: str) -> bool:
+    if not text or not text.strip():
+        return True
+    return bool(_ABSTENTION_RE.search(text))
+
+
+def normalize_generated_answer(text: str) -> tuple[str, bool]:
+    """Return (final_answer, abstained). Explicit abstentions map to the exact refusal text."""
+    if is_explicit_abstention(text):
+        return REFUSAL_TEXT, True
+    return text.strip(), False
+
+
+def build_context(reranked_rows: list[dict[str, Any]], top_k: int = CONTEXT_TOP_K) -> list[dict[str, Any]]:
+    sources = []
+    for row in reranked_rows[:top_k]:
+        sources.append({
+            "doc_id": row["doc_id"],
+            "indexed_text": row["document"],
+            "category": (row.get("metadata") or {}).get("category"),
+            "cross_encoder_score": row.get("cross_encoder_score"),
+            "rerank_rank": row.get("rerank_rank"),
+            "hybrid_rank": row.get("hybrid_rank"),
+        })
+    return sources
+
+
+def render_prompt(question: str, sources: list[dict[str, Any]], template: str | None = None) -> str:
+    template = template if template is not None else load_prompt_template()
+    context = "\n\n".join(f"[{s['doc_id']}] {s['indexed_text']}" for s in sources)
+    return template.replace("{context}", context).replace("{question}", question)
+
+
+def _refusal_result(
+    question: str,
+    similarity: float | None,
+    threshold: float,
+    decision: str,
+    reason: str,
+    generation_called: bool = False,
+) -> dict[str, Any]:
+    return {
+        "question": question,
+        "answer": REFUSAL_TEXT,
+        "raw_answer": None,
+        "refused": True,
+        "refused_reason": reason,
+        "threshold": float(threshold),
+        "similarity": None if similarity is None else float(similarity),
+        "threshold_decision": decision,
+        "sources": [],
+        "context": "",
+        "generation_called": generation_called,
+        "generation_status": "threshold_refused" if reason == "threshold" else "abstained",
+        "generated_tokens": 0,
+        "elapsed_seconds": 0.0,
+    }
+
+
+def run_pipeline(
+    question: str,
+    dense_rows: list[dict[str, Any]],
+    bm25_rows: list[dict[str, Any]],
+    threshold: float,
+    llm,
+    *,
+    reranked_rows: list[dict[str, Any]] | None = None,
+    template: str | None = None,
+    max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
+    rerank_fn: Callable[[str, list[dict[str, Any]]], list[dict[str, Any]]] = rerank_with_cross_encoder,
+) -> dict[str, Any]:
+    """Threshold-guarded grounded-answer pipeline.
+
+    Thresholding uses only the top dense cosine similarity. If it passes, the
+    dense top-10 is fused with BM25 (RRF k=60), reranked by the cross-encoder,
+    and the top-3 reranked policies become the context. The generator is never
+    called below the threshold.
+    """
+    top_similarity = float(dense_rows[0]["similarity"]) if dense_rows else None
+    decision = threshold_decision(top_similarity, threshold)
+    if decision == "refuse":
+        return _refusal_result(question, top_similarity, threshold, decision, "threshold", generation_called=False)
+
+    if reranked_rows is None:
+        hybrid_rows = reciprocal_rank_fusion(dense_rows, bm25_rows, k=RRF_K, top_k=RETRIEVE_TOP_K)
+        reranked_rows = rerank_fn(question, hybrid_rows)
+    else:
+        reranked_rows = sorted(reranked_rows, key=lambda r: (r.get("rerank_rank") is None, r.get("rerank_rank") or 0))
+
+    sources = build_context(reranked_rows, top_k=CONTEXT_TOP_K)
+    prompt = render_prompt(question, sources, template=template)
+
+    llm.max_new_tokens = max_new_tokens
+    gen = llm.generate_text(prompt, max_new_tokens=max_new_tokens)
+    final_answer, abstained = normalize_generated_answer(gen.text)
+    return {
+        "question": question,
+        "answer": final_answer,
+        "raw_answer": gen.text,
+        "refused": abstained,
+        "refused_reason": "model_abstention" if abstained else None,
+        "threshold": float(threshold),
+        "similarity": top_similarity,
+        "threshold_decision": decision,
+        "sources": sources,
+        "context": prompt,
+        "generation_called": True,
+        "generation_status": "abstained" if abstained else "generated",
+        "generated_tokens": int(gen.generated_tokens),
+        "elapsed_seconds": float(gen.elapsed_seconds),
+    }
+
+
+def answer(
+    question: str,
+    *,
+    threshold_config: dict[str, Any] | None = None,
+    docs=None,
+    collection=None,
+    bm25=None,
+    llm=None,
+    template: str | None = None,
+    max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
+    rerank_fn: Callable[[str, list[dict[str, Any]]], list[dict[str, Any]]] = rerank_with_cross_encoder,
+) -> dict[str, Any]:
+    """Answer one question with the threshold guard and grounded Qwen generation.
+
+    All heavy resources are optional so callers (and tests) can inject them; when
+    omitted they are created lazily and locally.
+    """
+    config = threshold_config if threshold_config is not None else load_threshold_config()
+    threshold = float(config["threshold"])
+
+    if docs is None:
+        docs = load_policy_corpus()
+    if collection is None:
+        collection = open_collection()
+
+    dense_rows = dense_search(question, collection, top_k=RETRIEVE_TOP_K)
+    top_similarity = float(dense_rows[0]["similarity"]) if dense_rows else None
+    decision = threshold_decision(top_similarity, threshold)
+    if decision == "refuse":
+        return _refusal_result(question, top_similarity, threshold, decision, "threshold", generation_called=False)
+
+    if bm25 is None:
+        bm25 = build_bm25_index(docs)
+    bm25_rows = bm25_search(question, bm25, docs, top_k=RETRIEVE_TOP_K)
+
+    if llm is None:
+        from app.local_llm import get_backend
+        llm = get_backend()
+
+    return run_pipeline(
+        question,
+        dense_rows,
+        bm25_rows,
+        threshold,
+        llm,
+        template=template,
+        max_new_tokens=max_new_tokens,
+        rerank_fn=rerank_fn,
+    )

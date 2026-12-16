@@ -27,3 +27,17 @@ shap==0.54.1
 #   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
 # Do not install CUDA, torchvision or torchaudio for this project.
 torch==2.15.0+cpu
+
+# Part D Task 1: local CPU ticket-triage LLM (Qwen2.5-0.5B-Instruct via Transformers).
+# Installed in .venv; no CUDA/bitsandbytes/training/retrieval deps added.
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface_hub==2.7.0
+safetensors==0.8.0
+
+# Part D Task 2: dense retrieval index (MiniLM sentence embeddings + persisted Chroma).
+sentence-transformers==6.3.0
+chromadb==1.5.9
+
+# Part D Task 3: BM25 keyword retriever (lexical baseline for hybrid fusion).
+rank-bm25==0.2.2

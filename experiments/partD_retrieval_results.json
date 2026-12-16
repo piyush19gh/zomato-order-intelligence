@@ -1,0 +1,4911 @@
+{
+  "generated_at": "2026-12-13T15:20:41.037347+00:00",
+  "config": {
+    "corpus_docs": 18,
+    "index_string": "<doc_id>: <text>",
+    "retrieve_top_k": 10,
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embed_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "collection": "help_center_policies",
+    "bm25_library": "rank-bm25 BM25Okapi",
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "tokenizer": "re.findall(r\"[a-z0-9]+\", text.lower())",
+    "rrf_k": 60,
+    "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "cross_encoder_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "cross_encoder_batch_size": 8
+  },
+  "cross_encoder": {
+    "status": "real",
+    "blocker": null,
+    "scored_pairs": 160
+  },
+  "questions": [
+    {
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "expected_doc_id": "ZPOL-RF-01",
+      "retrievers": {
+        "dense": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-RF-01",
+            "ZPOL-PR-02",
+            "ZPOL-RF-03",
+            "ZPOL-PY-02",
+            "ZPOL-RF-02",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-RP-07",
+            "ZPOL-SF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.30910319089889526,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.2900351285934448,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.2692241072654724,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.2519721984863281,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.24105572700500488,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.2396608591079712,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.23018890619277954,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.22446179389953613,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.22119486331939697,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "similarity": 0.20471632480621338,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 8,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-PR-02",
+            "ZPOL-QL-02",
+            "ZPOL-PR-01",
+            "ZPOL-GC-04",
+            "ZPOL-SF-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-01",
+            "ZPOL-SF-01",
+            "ZPOL-AC-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 4.002226184882123,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 3.1378416388809254,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 2.3323963099527947,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 2.0254582914593118,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 1.4731095427371301,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 1.4731095427371301,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.4563113571444855,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "bm25_score": 1.3485815299178854,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 1.002763076375498,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 0.9017321440235444,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 3,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-PR-02",
+            "ZPOL-RF-01",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-SF-01",
+            "ZPOL-PR-01",
+            "ZPOL-RF-03",
+            "ZPOL-GC-04",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.03200204813108039,
+              "hybrid_rank": 2,
+              "dense_rank": 3,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.030834914611005692,
+              "hybrid_rank": 3,
+              "dense_rank": 2,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.030798389007344232,
+              "hybrid_rank": 4,
+              "dense_rank": 7,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.029631255487269532,
+              "hybrid_rank": 5,
+              "dense_rank": 8,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "rrf_score": 0.02877846790890269,
+              "hybrid_rank": 6,
+              "dense_rank": 10,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 8,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 9,
+              "dense_rank": null,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 10,
+              "dense_rank": 5,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 8,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-RF-03",
+            "ZPOL-GC-04",
+            "ZPOL-PY-02",
+            "ZPOL-DL-02",
+            "ZPOL-PR-01",
+            "ZPOL-PR-02",
+            "ZPOL-RF-01",
+            "ZPOL-QL-02",
+            "ZPOL-SF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -11.034004211425781,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -11.07919692993164,
+              "rerank_rank": 2,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": -11.240310668945312,
+              "rerank_rank": 3,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -11.316442489624023,
+              "rerank_rank": 4,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.389524459838867,
+              "rerank_rank": 5,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -11.418802261352539,
+              "rerank_rank": 6,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": -11.437089920043945,
+              "rerank_rank": 7,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -11.44864273071289,
+              "rerank_rank": 8,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.465084075927734,
+              "rerank_rank": 9,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "cross_encoder_score": -11.469161987304688,
+              "rerank_rank": 10,
+              "hybrid_rank": 6
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "How long until my cancelled order's money comes back?",
+      "expected_doc_id": "ZPOL-RF-02",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RF-02",
+            "ZPOL-RF-03",
+            "ZPOL-PY-01",
+            "ZPOL-RF-01",
+            "ZPOL-RP-07",
+            "ZPOL-RP-09",
+            "ZPOL-AC-01",
+            "ZPOL-PY-02",
+            "ZPOL-DL-01",
+            "ZPOL-DL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.6724737286567688,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.526711106300354,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.5255764722824097,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.5135924816131592,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.4748401641845703,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.4222602844238281,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "similarity": 0.38913339376449585,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.3732348680496216,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.3415299654006958,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.3325496315956116,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 3,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-RF-03",
+            "ZPOL-RF-02",
+            "ZPOL-PR-01",
+            "ZPOL-DL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 3.3002491728622565,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 2.739825636196356,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 2.5288193357143927,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 0.9637923253854345,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 0.8313467973937861,
+              "bm25_rank": 5
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-RF-02",
+            "ZPOL-RF-03",
+            "ZPOL-DL-02",
+            "ZPOL-PR-01",
+            "ZPOL-RF-01",
+            "ZPOL-RP-07",
+            "ZPOL-RP-09",
+            "ZPOL-AC-01",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.032266458495966696,
+              "hybrid_rank": 1,
+              "dense_rank": 3,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.032266458495966696,
+              "hybrid_rank": 2,
+              "dense_rank": 1,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.03225806451612903,
+              "hybrid_rank": 3,
+              "dense_rank": 2,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.02967032967032967,
+              "hybrid_rank": 4,
+              "dense_rank": 10,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 5,
+              "dense_rank": null,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 6,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 7,
+              "dense_rank": 5,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.015151515151515152,
+              "hybrid_rank": 8,
+              "dense_rank": 6,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "rrf_score": 0.014925373134328358,
+              "hybrid_rank": 9,
+              "dense_rank": 7,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.014705882352941176,
+              "hybrid_rank": 10,
+              "dense_rank": 8,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RF-02",
+            "ZPOL-PY-01",
+            "ZPOL-RF-03",
+            "ZPOL-RP-07",
+            "ZPOL-AC-01",
+            "ZPOL-RF-01",
+            "ZPOL-DL-02",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-PR-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": 4.747570514678955,
+              "rerank_rank": 1,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": 1.565068244934082,
+              "rerank_rank": 2,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -0.5755029916763306,
+              "rerank_rank": 3,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -2.3097920417785645,
+              "rerank_rank": 4,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "cross_encoder_score": -4.866552352905273,
+              "rerank_rank": 5,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -5.4981184005737305,
+              "rerank_rank": 6,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -5.946086406707764,
+              "rerank_rank": 7,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -9.288516998291016,
+              "rerank_rank": 8,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -9.753194808959961,
+              "rerank_rank": 9,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -10.779848098754883,
+              "rerank_rank": 10,
+              "hybrid_rank": 5
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+      "expected_doc_id": "ZPOL-RF-03",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RF-03",
+            "ZPOL-RP-07",
+            "ZPOL-RF-02",
+            "ZPOL-RP-09",
+            "ZPOL-QL-01",
+            "ZPOL-QL-02",
+            "ZPOL-RF-01",
+            "ZPOL-PR-02",
+            "ZPOL-SF-02",
+            "ZPOL-DL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.46828001737594604,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.462089478969574,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.45372557640075684,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.41555893421173096,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "similarity": 0.31867116689682007,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.2500581741333008,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.2470119595527649,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.20981037616729736,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.18092918395996094,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.17284941673278809,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RF-03",
+            "ZPOL-PR-02",
+            "ZPOL-RF-02",
+            "ZPOL-SF-01",
+            "ZPOL-AC-02",
+            "ZPOL-DL-02",
+            "ZPOL-GC-04",
+            "ZPOL-RP-09",
+            "ZPOL-RP-07",
+            "ZPOL-QL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 4.797926764056209,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 4.08018693724542,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 3.239198730082025,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 2.1077500195458247,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 2.102934021240414,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.934176863598803,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 1.7113848233753703,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 1.5719234615859539,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "bm25_score": 1.5019642306032823,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 1.3792002521180495,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RF-03",
+            "ZPOL-RF-02",
+            "ZPOL-PR-02",
+            "ZPOL-RP-07",
+            "ZPOL-RP-09",
+            "ZPOL-DL-02",
+            "ZPOL-QL-02",
+            "ZPOL-SF-01",
+            "ZPOL-AC-02",
+            "ZPOL-QL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.031746031746031744,
+              "hybrid_rank": 2,
+              "dense_rank": 3,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.030834914611005692,
+              "hybrid_rank": 3,
+              "dense_rank": 8,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.030621785881252923,
+              "hybrid_rank": 4,
+              "dense_rank": 2,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.030330882352941176,
+              "hybrid_rank": 5,
+              "dense_rank": 4,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.029437229437229435,
+              "hybrid_rank": 6,
+              "dense_rank": 10,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.029437229437229435,
+              "hybrid_rank": 7,
+              "dense_rank": 6,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 8,
+              "dense_rank": null,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 9,
+              "dense_rank": null,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 10,
+              "dense_rank": 5,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-RF-02",
+            "ZPOL-RF-03",
+            "ZPOL-RP-07",
+            "ZPOL-RP-09",
+            "ZPOL-QL-02",
+            "ZPOL-PR-02",
+            "ZPOL-QL-01",
+            "ZPOL-DL-02",
+            "ZPOL-AC-02",
+            "ZPOL-SF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -1.7823210954666138,
+              "rerank_rank": 1,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -2.8857271671295166,
+              "rerank_rank": 2,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -3.250154972076416,
+              "rerank_rank": 3,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -10.20785903930664,
+              "rerank_rank": 4,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -10.692560195922852,
+              "rerank_rank": 5,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": -10.828337669372559,
+              "rerank_rank": 6,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -11.16707992553711,
+              "rerank_rank": 7,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.30101203918457,
+              "rerank_rank": 8,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": -11.364871978759766,
+              "rerank_rank": 9,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "cross_encoder_score": -11.436199188232422,
+              "rerank_rank": 10,
+              "hybrid_rank": 8
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "My food came 40 minutes later than promised, do I get anything?",
+      "expected_doc_id": "ZPOL-DL-01",
+      "retrievers": {
+        "dense": {
+          "rank": 6,
+          "top10_ids": [
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-RF-01",
+            "ZPOL-RF-02",
+            "ZPOL-RP-09",
+            "ZPOL-DL-01",
+            "ZPOL-PR-02",
+            "ZPOL-RP-07",
+            "ZPOL-PY-02",
+            "ZPOL-QL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-01",
+              "similarity": 0.4530649185180664,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.3940579295158386,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.3093310594558716,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.3054550290107727,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.29683995246887207,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.29411637783050537,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.26898467540740967,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.2609081268310547,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.23841238021850586,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.21736150979995728,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-DL-01",
+            "ZPOL-PR-02",
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-DL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-DL-01",
+              "bm25_score": 6.174962529987746,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 2.578222706642138,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "bm25_score": 1.896003697870513,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 1.8564527579973449,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.7471173192689509,
+              "bm25_rank": 5
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 3,
+          "top10_ids": [
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-DL-01",
+            "ZPOL-PR-02",
+            "ZPOL-RF-01",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-RP-09",
+            "ZPOL-RP-07",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.032266458495966696,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.031754032258064516,
+              "hybrid_rank": 2,
+              "dense_rank": 2,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.031544957774465976,
+              "hybrid_rank": 3,
+              "dense_rank": 6,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.031054405392392875,
+              "hybrid_rank": 4,
+              "dense_rank": 7,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 5,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 6,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 8,
+              "dense_rank": 5,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.014705882352941176,
+              "hybrid_rank": 9,
+              "dense_rank": 8,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.014492753623188406,
+              "hybrid_rank": 10,
+              "dense_rank": 9,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-DL-01",
+            "ZPOL-QL-01",
+            "ZPOL-RF-01",
+            "ZPOL-RP-07",
+            "ZPOL-RF-03",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-PR-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -2.6968650817871094,
+              "rerank_rank": 1,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -8.699467658996582,
+              "rerank_rank": 2,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -10.19631576538086,
+              "rerank_rank": 3,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -10.301538467407227,
+              "rerank_rank": 4,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -10.420099258422852,
+              "rerank_rank": 5,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -10.573980331420898,
+              "rerank_rank": 6,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -10.89567756652832,
+              "rerank_rank": 7,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -11.199383735656738,
+              "rerank_rank": 8,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -11.206547737121582,
+              "rerank_rank": 9,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": -11.240276336669922,
+              "rerank_rank": 10,
+              "hybrid_rank": 4
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "The delivery partner is not picking up calls",
+      "expected_doc_id": "ZPOL-DL-02",
+      "retrievers": {
+        "dense": {
+          "rank": 5,
+          "top10_ids": [
+            "ZPOL-SF-01",
+            "ZPOL-PY-02",
+            "ZPOL-SF-02",
+            "ZPOL-QL-01",
+            "ZPOL-DL-02",
+            "ZPOL-RP-07",
+            "ZPOL-AC-02",
+            "ZPOL-QL-02",
+            "ZPOL-RP-09",
+            "ZPOL-DL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-SF-01",
+              "similarity": 0.3509470224380493,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.3485768437385559,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.32609713077545166,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "similarity": 0.3155486583709717,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.30751240253448486,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.27252256870269775,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "similarity": 0.25395214557647705,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.24445807933807373,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.23227238655090332,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.23081541061401367,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": null,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-PY-01",
+            "ZPOL-PR-01",
+            "ZPOL-SF-01",
+            "ZPOL-RF-01",
+            "ZPOL-DL-01",
+            "ZPOL-PR-02",
+            "ZPOL-QL-01",
+            "ZPOL-RF-02",
+            "ZPOL-AC-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "bm25_score": 2.710993424319707,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 2.565833479941678,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 1.8240109832960638,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 1.6203153892292574,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "bm25_score": 1.5481367184985355,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "bm25_score": 1.4960223331131015,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 1.2458824227589682,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "bm25_score": 1.1927964278912793,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 0.9022502614483862,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 0.9017321440235444,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 9,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-SF-01",
+            "ZPOL-QL-01",
+            "ZPOL-DL-01",
+            "ZPOL-AC-02",
+            "ZPOL-PY-01",
+            "ZPOL-PR-01",
+            "ZPOL-SF-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.03252247488101534,
+              "hybrid_rank": 1,
+              "dense_rank": 2,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "rrf_score": 0.032018442622950824,
+              "hybrid_rank": 2,
+              "dense_rank": 1,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.030330882352941176,
+              "hybrid_rank": 3,
+              "dense_rank": 4,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.029437229437229435,
+              "hybrid_rank": 4,
+              "dense_rank": 10,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.029211087420042643,
+              "hybrid_rank": 5,
+              "dense_rank": 7,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 6,
+              "dense_rank": null,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 8,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 9,
+              "dense_rank": 5,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 10,
+              "dense_rank": null,
+              "bm25_rank": 5
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 6,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-SF-02",
+            "ZPOL-SF-01",
+            "ZPOL-DL-01",
+            "ZPOL-QL-01",
+            "ZPOL-DL-02",
+            "ZPOL-RF-01",
+            "ZPOL-PR-01",
+            "ZPOL-AC-02",
+            "ZPOL-PY-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -8.396146774291992,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "cross_encoder_score": -10.471450805664062,
+              "rerank_rank": 2,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "cross_encoder_score": -10.491957664489746,
+              "rerank_rank": 3,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -10.841714859008789,
+              "rerank_rank": 4,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -11.193524360656738,
+              "rerank_rank": 5,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.210529327392578,
+              "rerank_rank": 6,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -11.267885208129883,
+              "rerank_rank": 7,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -11.297828674316406,
+              "rerank_rank": 8,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": -11.394134521484375,
+              "rerank_rank": 9,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -11.39620304107666,
+              "rerank_rank": 10,
+              "hybrid_rank": 6
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "UPI debited my bank but there is no order in the app",
+      "expected_doc_id": "ZPOL-PY-01",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-PY-02",
+            "ZPOL-RF-02",
+            "ZPOL-RF-01",
+            "ZPOL-DL-01",
+            "ZPOL-RF-03",
+            "ZPOL-AC-01",
+            "ZPOL-PR-01",
+            "ZPOL-DL-02",
+            "ZPOL-SF-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.5121792554855347,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.4366563558578491,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.33259254693984985,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.3255237340927124,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.2936316728591919,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.2910275459289551,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "similarity": 0.2683144807815552,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.2497880458831787,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.23751962184906006,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.23663711547851562,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-RF-01",
+            "ZPOL-RF-02",
+            "ZPOL-SF-01",
+            "ZPOL-QL-02",
+            "ZPOL-RP-09",
+            "ZPOL-DL-02",
+            "ZPOL-RF-03",
+            "ZPOL-PR-01",
+            "ZPOL-DL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 6.258601763687717,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "bm25_score": 4.117991182170277,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 3.068780149204203,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 2.7848659340525534,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 2.536029190328357,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 2.2200883453396054,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.6822293844235217,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 1.40797058959463,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 1.1905978150760022,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "bm25_score": 0.9022502614483862,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-RF-01",
+            "ZPOL-RF-02",
+            "ZPOL-RF-03",
+            "ZPOL-DL-01",
+            "ZPOL-DL-02",
+            "ZPOL-PR-01",
+            "ZPOL-PY-02",
+            "ZPOL-SF-01",
+            "ZPOL-QL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.031754032258064516,
+              "hybrid_rank": 2,
+              "dense_rank": 4,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.031746031746031744,
+              "hybrid_rank": 3,
+              "dense_rank": 3,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.029857397504456328,
+              "hybrid_rank": 4,
+              "dense_rank": 6,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.02967032967032967,
+              "hybrid_rank": 5,
+              "dense_rank": 5,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.029418126757516764,
+              "hybrid_rank": 6,
+              "dense_rank": 9,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.02919863597612958,
+              "hybrid_rank": 7,
+              "dense_rank": 8,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 8,
+              "dense_rank": 2,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 9,
+              "dense_rank": null,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 10,
+              "dense_rank": null,
+              "bm25_rank": 5
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-PY-02",
+            "ZPOL-RF-01",
+            "ZPOL-RF-02",
+            "ZPOL-PR-01",
+            "ZPOL-RF-03",
+            "ZPOL-DL-02",
+            "ZPOL-SF-01",
+            "ZPOL-DL-01",
+            "ZPOL-QL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -1.8412795066833496,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -7.969866752624512,
+              "rerank_rank": 2,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -9.429086685180664,
+              "rerank_rank": 3,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -9.633886337280273,
+              "rerank_rank": 4,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -9.872482299804688,
+              "rerank_rank": 5,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -10.361042976379395,
+              "rerank_rank": 6,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -10.878135681152344,
+              "rerank_rank": 7,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "cross_encoder_score": -10.956829071044922,
+              "rerank_rank": 8,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -11.049847602844238,
+              "rerank_rank": 9,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.435009002685547,
+              "rerank_rank": 10,
+              "hybrid_rank": 10
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "Can I pay cash for a 4,500 rupee party order?",
+      "expected_doc_id": "ZPOL-PY-02",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-PY-01",
+            "ZPOL-RP-09",
+            "ZPOL-PR-02",
+            "ZPOL-PR-01",
+            "ZPOL-GC-04",
+            "ZPOL-RF-02",
+            "ZPOL-DL-01",
+            "ZPOL-SF-02",
+            "ZPOL-RF-03"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.47407066822052,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.30099135637283325,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.2947291135787964,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.27163559198379517,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.25009459257125854,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "similarity": 0.24606037139892578,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.21998649835586548,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.21887105703353882,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.1892431378364563,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.18355917930603027,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-PY-02",
+            "ZPOL-GC-04",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-03",
+            "ZPOL-SF-02",
+            "ZPOL-PY-01",
+            "ZPOL-RF-02",
+            "ZPOL-RP-09"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 2.989250616844746,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "bm25_score": 2.927203005065485,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 2.833339197117589,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 2.2304344591177094,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.832518693208708,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 1.3038817982708397,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 0.9373354992470758,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 0.8833728781990114,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 0.8153403579859189,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 0.7182286099751171,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-PR-01",
+            "ZPOL-GC-04",
+            "ZPOL-PY-01",
+            "ZPOL-RP-09",
+            "ZPOL-RF-03",
+            "ZPOL-RF-02",
+            "ZPOL-SF-02",
+            "ZPOL-PR-02",
+            "ZPOL-QL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.03252247488101534,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.03177805800756621,
+              "hybrid_rank": 2,
+              "dense_rank": 5,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.031024531024531024,
+              "hybrid_rank": 3,
+              "dense_rank": 6,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.030834914611005692,
+              "hybrid_rank": 4,
+              "dense_rank": 2,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.030158730158730156,
+              "hybrid_rank": 5,
+              "dense_rank": 3,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.029437229437229435,
+              "hybrid_rank": 6,
+              "dense_rank": 10,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.029418126757516764,
+              "hybrid_rank": 7,
+              "dense_rank": 7,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "rrf_score": 0.029418126757516764,
+              "hybrid_rank": 8,
+              "dense_rank": 9,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 9,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 10,
+              "dense_rank": null,
+              "bm25_rank": 4
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-PY-01",
+            "ZPOL-RF-02",
+            "ZPOL-GC-04",
+            "ZPOL-RF-03",
+            "ZPOL-RP-09",
+            "ZPOL-PR-01",
+            "ZPOL-PR-02",
+            "ZPOL-SF-02",
+            "ZPOL-QL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -6.739090919494629,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -10.466056823730469,
+              "rerank_rank": 2,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -10.95081901550293,
+              "rerank_rank": 3,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": -11.063644409179688,
+              "rerank_rank": 4,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -11.063676834106445,
+              "rerank_rank": 5,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -11.068498611450195,
+              "rerank_rank": 6,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -11.223241806030273,
+              "rerank_rank": 7,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": -11.351832389831543,
+              "rerank_rank": 8,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "cross_encoder_score": -11.376508712768555,
+              "rerank_rank": 9,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.392468452453613,
+              "rerank_rank": 10,
+              "hybrid_rank": 10
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "I want all my personal data erased",
+      "expected_doc_id": "ZPOL-AC-01",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-01",
+            "ZPOL-RP-07",
+            "ZPOL-AC-02",
+            "ZPOL-RF-02",
+            "ZPOL-RF-03",
+            "ZPOL-PY-01",
+            "ZPOL-RF-01",
+            "ZPOL-SF-01",
+            "ZPOL-GC-04",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-01",
+              "similarity": 0.30837035179138184,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.16475868225097656,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "similarity": 0.1327369213104248,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.0915611982345581,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.0852973461151123,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.08027738332748413,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.053290724754333496,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "similarity": 0.0354577898979187,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "similarity": 0.026102006435394287,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.014673054218292236,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": null,
+          "top10_ids": [],
+          "rows": []
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-01",
+            "ZPOL-RP-07",
+            "ZPOL-AC-02",
+            "ZPOL-RF-02",
+            "ZPOL-RF-03",
+            "ZPOL-PY-01",
+            "ZPOL-RF-01",
+            "ZPOL-SF-01",
+            "ZPOL-GC-04",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-01",
+              "rrf_score": 0.01639344262295082,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 2,
+              "dense_rank": 2,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 3,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 4,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 5,
+              "dense_rank": 5,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.015151515151515152,
+              "hybrid_rank": 6,
+              "dense_rank": 6,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.014925373134328358,
+              "hybrid_rank": 7,
+              "dense_rank": 7,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "rrf_score": 0.014705882352941176,
+              "hybrid_rank": 8,
+              "dense_rank": 8,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.014492753623188406,
+              "hybrid_rank": 9,
+              "dense_rank": 9,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.014285714285714285,
+              "hybrid_rank": 10,
+              "dense_rank": 10,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-01",
+            "ZPOL-RF-01",
+            "ZPOL-PY-01",
+            "ZPOL-RF-02",
+            "ZPOL-PY-02",
+            "ZPOL-RF-03",
+            "ZPOL-RP-07",
+            "ZPOL-AC-02",
+            "ZPOL-SF-01",
+            "ZPOL-GC-04"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-01",
+              "cross_encoder_score": -11.204880714416504,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -11.426055908203125,
+              "rerank_rank": 2,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -11.427774429321289,
+              "rerank_rank": 3,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -11.446333885192871,
+              "rerank_rank": 4,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -11.458179473876953,
+              "rerank_rank": 5,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -11.458642959594727,
+              "rerank_rank": 6,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -11.46487808227539,
+              "rerank_rank": 7,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": -11.471879959106445,
+              "rerank_rank": 8,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "cross_encoder_score": -11.474393844604492,
+              "rerank_rank": 9,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": -11.475038528442383,
+              "rerank_rank": 10,
+              "hybrid_rank": 9
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "How can I change the mobile number linked to my profile?",
+      "expected_doc_id": "ZPOL-AC-02",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-02",
+            "ZPOL-SF-02",
+            "ZPOL-DL-02",
+            "ZPOL-PR-01",
+            "ZPOL-SF-01",
+            "ZPOL-PY-01",
+            "ZPOL-RP-07",
+            "ZPOL-AC-01",
+            "ZPOL-RF-02",
+            "ZPOL-DL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-02",
+              "similarity": 0.5815662741661072,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.1783658266067505,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.16536492109298706,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.14948326349258423,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "similarity": 0.10877573490142822,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.09116262197494507,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.09041118621826172,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "similarity": 0.08848071098327637,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.08032631874084473,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.07753372192382812,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-02",
+            "ZPOL-PR-01",
+            "ZPOL-QL-02",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-DL-01",
+            "ZPOL-SF-02",
+            "ZPOL-SF-01",
+            "ZPOL-PY-01",
+            "ZPOL-RF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 5.1488734107538265,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 2.727340591401278,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 2.3323963099527947,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 1.581521192272936,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.4563113571444855,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "bm25_score": 1.3041514660323479,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 1.1927964278912793,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 1.002763076375498,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 0.7529155103859496,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "bm25_score": 0.7310292170641258,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-02",
+            "ZPOL-PR-01",
+            "ZPOL-DL-02",
+            "ZPOL-SF-02",
+            "ZPOL-RF-02",
+            "ZPOL-SF-01",
+            "ZPOL-PY-01",
+            "ZPOL-DL-01",
+            "ZPOL-QL-02",
+            "ZPOL-RP-07"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.031754032258064516,
+              "hybrid_rank": 2,
+              "dense_rank": 4,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.03125763125763126,
+              "hybrid_rank": 3,
+              "dense_rank": 3,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "rrf_score": 0.031054405392392875,
+              "hybrid_rank": 4,
+              "dense_rank": 2,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.030117753623188408,
+              "hybrid_rank": 5,
+              "dense_rank": 9,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "rrf_score": 0.030090497737556562,
+              "hybrid_rank": 6,
+              "dense_rank": 5,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.02964426877470356,
+              "hybrid_rank": 7,
+              "dense_rank": 6,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.029437229437229435,
+              "hybrid_rank": 8,
+              "dense_rank": 10,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 9,
+              "dense_rank": null,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.014925373134328358,
+              "hybrid_rank": 10,
+              "dense_rank": 7,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-AC-02",
+            "ZPOL-PR-01",
+            "ZPOL-DL-02",
+            "ZPOL-PY-01",
+            "ZPOL-DL-01",
+            "ZPOL-QL-02",
+            "ZPOL-RP-07",
+            "ZPOL-SF-02",
+            "ZPOL-RF-02",
+            "ZPOL-SF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": -5.438839912414551,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -11.385822296142578,
+              "rerank_rank": 2,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.412729263305664,
+              "rerank_rank": 3,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -11.416528701782227,
+              "rerank_rank": 4,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -11.422286987304688,
+              "rerank_rank": 5,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.423376083374023,
+              "rerank_rank": 6,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -11.425509452819824,
+              "rerank_rank": 7,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "cross_encoder_score": -11.43942642211914,
+              "rerank_rank": 8,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -11.439775466918945,
+              "rerank_rank": 9,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "cross_encoder_score": -11.455060958862305,
+              "rerank_rank": 10,
+              "hybrid_rank": 6
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "The dal was spoiled, until when can I complain?",
+      "expected_doc_id": "ZPOL-QL-01",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-RF-01",
+            "ZPOL-RP-07",
+            "ZPOL-RF-02",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-PR-01",
+            "ZPOL-RP-09",
+            "ZPOL-GC-04"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-01",
+              "similarity": 0.3336019515991211,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.20132672786712646,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.1925601363182068,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.17686253786087036,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.17496222257614136,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.15508675575256348,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.13899844884872437,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.10572636127471924,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.09973829984664917,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "similarity": 0.08895158767700195,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": null,
+          "top10_ids": [
+            "ZPOL-PY-01",
+            "ZPOL-RF-01",
+            "ZPOL-QL-02",
+            "ZPOL-PR-01",
+            "ZPOL-SF-01",
+            "ZPOL-AC-02",
+            "ZPOL-DL-02",
+            "ZPOL-DL-01",
+            "ZPOL-RF-02",
+            "ZPOL-RP-09"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 2.6093682683832946,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "bm25_score": 2.5131320747411814,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 2.3323963099527947,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 2.0254582914593118,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 1.002763076375498,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 0.9017321440235444,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 0.8508825870297355,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "bm25_score": 0.7103793943676326,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 0.7103793943676326,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 0.5856851389733141,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 8,
+          "top10_ids": [
+            "ZPOL-RF-01",
+            "ZPOL-QL-02",
+            "ZPOL-PR-01",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-RP-09",
+            "ZPOL-PY-01",
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-RP-07"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.03200204813108039,
+              "hybrid_rank": 1,
+              "dense_rank": 3,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.031024531024531024,
+              "hybrid_rank": 2,
+              "dense_rank": 6,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.030330882352941176,
+              "hybrid_rank": 3,
+              "dense_rank": 8,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.029877369007803793,
+              "hybrid_rank": 4,
+              "dense_rank": 5,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.029850746268656716,
+              "hybrid_rank": 5,
+              "dense_rank": 7,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.02877846790890269,
+              "hybrid_rank": 6,
+              "dense_rank": 9,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.01639344262295082,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.01639344262295082,
+              "hybrid_rank": 8,
+              "dense_rank": 1,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 9,
+              "dense_rank": 2,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 10,
+              "dense_rank": 4,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-QL-01",
+            "ZPOL-RF-02",
+            "ZPOL-RP-07",
+            "ZPOL-PY-01",
+            "ZPOL-RF-03",
+            "ZPOL-RF-01",
+            "ZPOL-DL-02",
+            "ZPOL-RP-09",
+            "ZPOL-QL-02",
+            "ZPOL-PR-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -10.200569152832031,
+              "rerank_rank": 1,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -11.263399124145508,
+              "rerank_rank": 2,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -11.350128173828125,
+              "rerank_rank": 3,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -11.375481605529785,
+              "rerank_rank": 4,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -11.385982513427734,
+              "rerank_rank": 5,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -11.406936645507812,
+              "rerank_rank": 6,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.444927215576172,
+              "rerank_rank": 7,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -11.44922161102295,
+              "rerank_rank": 8,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.472349166870117,
+              "rerank_rank": 9,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -11.483724594116211,
+              "rerank_rank": 10,
+              "hybrid_rank": 3
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "I am allergic to peanuts, can the kitchen be told?",
+      "expected_doc_id": "ZPOL-QL-02",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-QL-02",
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-RF-01",
+            "ZPOL-PR-02",
+            "ZPOL-RP-07",
+            "ZPOL-SF-02",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-RF-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.47440052032470703,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "similarity": 0.27357280254364014,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.1415708065032959,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.09779882431030273,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.09146362543106079,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.06548470258712769,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.05993175506591797,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.04260551929473877,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.040483832359313965,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.013159513473510742,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-02",
+            "ZPOL-AC-02",
+            "ZPOL-GC-04",
+            "ZPOL-QL-01",
+            "ZPOL-DL-01",
+            "ZPOL-SF-02",
+            "ZPOL-SF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 3.6911329167867124,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 3.1977184305498585,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 2.2876581545382715,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 1.581521192272936,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 1.5730568162873064,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 1.4379668067848363,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "bm25_score": 1.4379668067848363,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "bm25_score": 1.3041514660323479,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 1.1927964278912793,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "bm25_score": 1.002763076375498,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-QL-02",
+            "ZPOL-QL-01",
+            "ZPOL-RF-02",
+            "ZPOL-SF-02",
+            "ZPOL-PR-01",
+            "ZPOL-DL-02",
+            "ZPOL-RF-03",
+            "ZPOL-RF-01",
+            "ZPOL-AC-02",
+            "ZPOL-PR-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.03252247488101534,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.031054405392392875,
+              "hybrid_rank": 2,
+              "dense_rank": 2,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.029910714285714284,
+              "hybrid_rank": 3,
+              "dense_rank": 10,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "rrf_score": 0.029418126757516764,
+              "hybrid_rank": 4,
+              "dense_rank": 7,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.01639344262295082,
+              "hybrid_rank": 5,
+              "dense_rank": null,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 6,
+              "dense_rank": null,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 7,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 8,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 9,
+              "dense_rank": null,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 10,
+              "dense_rank": 5,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-QL-02",
+            "ZPOL-QL-01",
+            "ZPOL-RF-03",
+            "ZPOL-SF-02",
+            "ZPOL-AC-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-02",
+            "ZPOL-PR-01",
+            "ZPOL-PR-02",
+            "ZPOL-RF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -9.830794334411621,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -11.225870132446289,
+              "rerank_rank": 2,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -11.410768508911133,
+              "rerank_rank": 3,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "cross_encoder_score": -11.425874710083008,
+              "rerank_rank": 4,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": -11.432670593261719,
+              "rerank_rank": 5,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.438458442687988,
+              "rerank_rank": 6,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -11.448881149291992,
+              "rerank_rank": 7,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -11.451238632202148,
+              "rerank_rank": 8,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": -11.452573776245117,
+              "rerank_rank": 9,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -11.459789276123047,
+              "rerank_rank": 10,
+              "hybrid_rank": 8
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "I have two coupon codes, can both be applied to one order?",
+      "expected_doc_id": "ZPOL-PR-01",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-GC-04",
+            "ZPOL-RF-02",
+            "ZPOL-PY-02",
+            "ZPOL-DL-01",
+            "ZPOL-RF-03",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-RP-09",
+            "ZPOL-RF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.6410340666770935,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "similarity": 0.2503511905670166,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.2433735728263855,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.23314034938812256,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.21727848052978516,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.21220964193344116,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.20897281169891357,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.20864152908325195,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.20554786920547485,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.19636166095733643,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-AC-02",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-02",
+            "ZPOL-GC-04",
+            "ZPOL-QL-01",
+            "ZPOL-PY-01",
+            "ZPOL-RF-03",
+            "ZPOL-SF-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 12.565628236421134,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 3.193423745678807,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 2.6838402990288728,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 2.268122364902322,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 1.6864821558912222,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 0.902192763294782,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "bm25_score": 0.902192763294782,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 0.8833728781990114,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 0.8833728781990114,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 0.657022384401225,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-GC-04",
+            "ZPOL-RF-02",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-RF-03",
+            "ZPOL-AC-02",
+            "ZPOL-PY-02",
+            "ZPOL-DL-01",
+            "ZPOL-QL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.03128054740957967,
+              "hybrid_rank": 2,
+              "dense_rank": 2,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.03125763125763126,
+              "hybrid_rank": 3,
+              "dense_rank": 3,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.030798389007344232,
+              "hybrid_rank": 4,
+              "dense_rank": 7,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.030330882352941176,
+              "hybrid_rank": 5,
+              "dense_rank": 8,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.02964426877470356,
+              "hybrid_rank": 6,
+              "dense_rank": 6,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 8,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 9,
+              "dense_rank": 5,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.014925373134328358,
+              "hybrid_rank": 10,
+              "dense_rank": null,
+              "bm25_rank": 7
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-PY-02",
+            "ZPOL-RF-03",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-AC-02",
+            "ZPOL-GC-04",
+            "ZPOL-DL-01",
+            "ZPOL-QL-02",
+            "ZPOL-QL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": 4.202949523925781,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -9.690263748168945,
+              "rerank_rank": 2,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -10.14628791809082,
+              "rerank_rank": 3,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -10.360464096069336,
+              "rerank_rank": 4,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -10.573525428771973,
+              "rerank_rank": 5,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": -10.714984893798828,
+              "rerank_rank": 6,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": -10.961423873901367,
+              "rerank_rank": 7,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -11.19757080078125,
+              "rerank_rank": 8,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.388834953308105,
+              "rerank_rank": 9,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -11.424168586730957,
+              "rerank_rank": 10,
+              "hybrid_rank": 10
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "What does ZPOL-GC-04 say?",
+      "expected_doc_id": "ZPOL-GC-04",
+      "retrievers": {
+        "dense": {
+          "rank": 10,
+          "top10_ids": [
+            "ZPOL-DL-01",
+            "ZPOL-SF-02",
+            "ZPOL-PR-01",
+            "ZPOL-RF-03",
+            "ZPOL-AC-02",
+            "ZPOL-RF-01",
+            "ZPOL-DL-02",
+            "ZPOL-RF-02",
+            "ZPOL-AC-01",
+            "ZPOL-GC-04"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.4371095299720764,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.41842591762542725,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.4032507538795471,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.40322983264923096,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "similarity": 0.40180861949920654,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.39801108837127686,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.3789273500442505,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.3653140068054199,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "similarity": 0.35471343994140625,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "similarity": 0.3403692841529846,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-GC-04",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-PR-01",
+            "ZPOL-AC-01",
+            "ZPOL-PR-02",
+            "ZPOL-RP-07",
+            "ZPOL-AC-02",
+            "ZPOL-QL-01",
+            "ZPOL-SF-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 5.472507684824815,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "bm25_score": 0.6142982247735786,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 0.5856851389733141,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 0.5723554125735281,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "bm25_score": 0.5596189322387876,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 0.5596189322387876,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "bm25_score": 0.5596189322387876,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "bm25_score": 0.5474369560196687,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "bm25_score": 0.5357740434900543,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 0.5357740434900543,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-PR-01",
+            "ZPOL-GC-04",
+            "ZPOL-SF-02",
+            "ZPOL-AC-02",
+            "ZPOL-AC-01",
+            "ZPOL-DL-01",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-RF-03",
+            "ZPOL-PR-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.03149801587301587,
+              "hybrid_rank": 1,
+              "dense_rank": 3,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.030679156908665108,
+              "hybrid_rank": 2,
+              "dense_rank": 10,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "rrf_score": 0.0304147465437788,
+              "hybrid_rank": 3,
+              "dense_rank": 2,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "rrf_score": 0.030090497737556562,
+              "hybrid_rank": 4,
+              "dense_rank": 5,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "rrf_score": 0.029877369007803793,
+              "hybrid_rank": 5,
+              "dense_rank": 9,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.01639344262295082,
+              "hybrid_rank": 6,
+              "dense_rank": 1,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 8,
+              "dense_rank": null,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 9,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.015151515151515152,
+              "hybrid_rank": 10,
+              "dense_rank": null,
+              "bm25_rank": 6
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-GC-04",
+            "ZPOL-RF-03",
+            "ZPOL-AC-01",
+            "ZPOL-DL-01",
+            "ZPOL-PR-01",
+            "ZPOL-PR-02",
+            "ZPOL-AC-02",
+            "ZPOL-SF-02",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": 4.765716552734375,
+              "rerank_rank": 1,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": 3.323159694671631,
+              "rerank_rank": 2,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "cross_encoder_score": 2.518209934234619,
+              "rerank_rank": 3,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": 2.1312623023986816,
+              "rerank_rank": 4,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": 1.9013371467590332,
+              "rerank_rank": 5,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": 1.0097415447235107,
+              "rerank_rank": 6,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "cross_encoder_score": 0.5055602192878723,
+              "rerank_rank": 7,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "cross_encoder_score": 0.21145310997962952,
+              "rerank_rank": 8,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -0.03533155471086502,
+              "rerank_rank": 9,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -2.1307144165039062,
+              "rerank_rank": 10,
+              "hybrid_rank": 8
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "Which form is used for ZF-330 disputes?",
+      "expected_doc_id": "ZPOL-RP-07",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-07",
+            "ZPOL-AC-01",
+            "ZPOL-RF-03",
+            "ZPOL-RF-02",
+            "ZPOL-RF-01",
+            "ZPOL-DL-01",
+            "ZPOL-PY-01",
+            "ZPOL-DL-02",
+            "ZPOL-PR-01",
+            "ZPOL-AC-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.49781113862991333,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "similarity": 0.38632333278656006,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "similarity": 0.3180135488510132,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.29495370388031006,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.29376256465911865,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.2854200601577759,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.2662327289581299,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.24374186992645264,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "similarity": 0.2434307336807251,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-AC-02",
+              "similarity": 0.24263381958007812,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-07",
+            "ZPOL-PY-02",
+            "ZPOL-GC-04",
+            "ZPOL-SF-02",
+            "ZPOL-RF-01",
+            "ZPOL-RP-09",
+            "ZPOL-DL-02",
+            "ZPOL-PY-01",
+            "ZPOL-PR-01",
+            "ZPOL-AC-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-07",
+              "bm25_score": 7.734668119926414,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "bm25_score": 0.9967430166773786,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 0.9373354992470758,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "bm25_score": 0.9373354992470758,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "bm25_score": 0.8171075014344098,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 0.7182286099751171,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 0.6054287701147498,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 0.3489843224421661,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "bm25_score": 0.2268054896905676,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "bm25_score": 0.22175844445294784,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-07",
+            "ZPOL-RF-01",
+            "ZPOL-AC-01",
+            "ZPOL-DL-02",
+            "ZPOL-PY-01",
+            "ZPOL-PR-01",
+            "ZPOL-PY-02",
+            "ZPOL-GC-04",
+            "ZPOL-RF-03",
+            "ZPOL-RF-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.03076923076923077,
+              "hybrid_rank": 2,
+              "dense_rank": 5,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "rrf_score": 0.0304147465437788,
+              "hybrid_rank": 3,
+              "dense_rank": 2,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.029631255487269532,
+              "hybrid_rank": 4,
+              "dense_rank": 8,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.029631255487269532,
+              "hybrid_rank": 5,
+              "dense_rank": 7,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "rrf_score": 0.028985507246376812,
+              "hybrid_rank": 6,
+              "dense_rank": 9,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.016129032258064516,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 8,
+              "dense_rank": null,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 9,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 10,
+              "dense_rank": 4,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-07",
+            "ZPOL-RF-03",
+            "ZPOL-PR-01",
+            "ZPOL-RF-02",
+            "ZPOL-RF-01",
+            "ZPOL-PY-01",
+            "ZPOL-DL-02",
+            "ZPOL-PY-02",
+            "ZPOL-AC-01",
+            "ZPOL-GC-04"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": 6.942535877227783,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "cross_encoder_score": -7.171242713928223,
+              "rerank_rank": 2,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PR-01",
+              "cross_encoder_score": -7.994454860687256,
+              "rerank_rank": 3,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -8.28331184387207,
+              "rerank_rank": 4,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -8.636579513549805,
+              "rerank_rank": 5,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -9.437195777893066,
+              "rerank_rank": 6,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -9.469169616699219,
+              "rerank_rank": 7,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -9.699268341064453,
+              "rerank_rank": 8,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-AC-01",
+              "cross_encoder_score": -9.756875991821289,
+              "rerank_rank": 9,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": -9.910774230957031,
+              "rerank_rank": 10,
+              "hybrid_rank": 8
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "On which weekday do partners receive payouts?",
+      "expected_doc_id": "ZPOL-RP-09",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-RP-07",
+            "ZPOL-PY-01",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-SF-02",
+            "ZPOL-DL-01",
+            "ZPOL-RF-01",
+            "ZPOL-PR-02",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.6652140617370605,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "similarity": 0.2844153046607971,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "similarity": 0.26258933544158936,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.24965167045593262,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.21732813119888306,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.20775961875915527,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.19862747192382812,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "similarity": 0.19632863998413086,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.18463057279586792,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.1586419939994812,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 2,
+          "top10_ids": [
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-PR-02",
+            "ZPOL-RP-07"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PY-02",
+              "bm25_score": 2.1738860251217402,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "bm25_score": 2.0726296892765066,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 1.9803862800284866,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "bm25_score": 1.9803862800284866,
+              "bm25_rank": 4
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-RP-07",
+            "ZPOL-PY-02",
+            "ZPOL-PR-02",
+            "ZPOL-PY-01",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-SF-02",
+            "ZPOL-DL-01",
+            "ZPOL-RF-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.03252247488101534,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "rrf_score": 0.031754032258064516,
+              "hybrid_rank": 2,
+              "dense_rank": 2,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.030679156908665108,
+              "hybrid_rank": 3,
+              "dense_rank": 10,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.03036576949620428,
+              "hybrid_rank": 4,
+              "dense_rank": 9,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 5,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 6,
+              "dense_rank": 4,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 7,
+              "dense_rank": 5,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "rrf_score": 0.015151515151515152,
+              "hybrid_rank": 8,
+              "dense_rank": 6,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.014925373134328358,
+              "hybrid_rank": 9,
+              "dense_rank": 7,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "rrf_score": 0.014705882352941176,
+              "hybrid_rank": 10,
+              "dense_rank": 8,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-RP-09",
+            "ZPOL-RP-07",
+            "ZPOL-SF-02",
+            "ZPOL-RF-02",
+            "ZPOL-RF-01",
+            "ZPOL-DL-01",
+            "ZPOL-PY-01",
+            "ZPOL-DL-02",
+            "ZPOL-PR-02",
+            "ZPOL-PY-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": 3.8608756065368652,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "cross_encoder_score": -8.995715141296387,
+              "rerank_rank": 2,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "cross_encoder_score": -10.867388725280762,
+              "rerank_rank": 3,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -11.061875343322754,
+              "rerank_rank": 4,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-RF-01",
+              "cross_encoder_score": -11.276368141174316,
+              "rerank_rank": 5,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -11.362560272216797,
+              "rerank_rank": 6,
+              "hybrid_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -11.363327026367188,
+              "rerank_rank": 7,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.38971996307373,
+              "rerank_rank": 8,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": -11.408699035644531,
+              "rerank_rank": 9,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -11.443070411682129,
+              "rerank_rank": 10,
+              "hybrid_rank": 3
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    },
+    {
+      "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+      "expected_doc_id": "ZPOL-PR-02",
+      "retrievers": {
+        "dense": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-02",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-QL-01",
+            "ZPOL-DL-01",
+            "ZPOL-SF-02",
+            "ZPOL-SF-01",
+            "ZPOL-RF-02",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-02",
+              "similarity": 0.6832367181777954,
+              "dense_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "similarity": 0.38525712490081787,
+              "dense_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "similarity": 0.3305395245552063,
+              "dense_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "similarity": 0.3088679313659668,
+              "dense_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "similarity": 0.3064124584197998,
+              "dense_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-SF-02",
+              "similarity": 0.26901477575302124,
+              "dense_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-SF-01",
+              "similarity": 0.25310587882995605,
+              "dense_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "similarity": 0.24078220129013062,
+              "dense_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "similarity": 0.23155677318572998,
+              "dense_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "similarity": 0.2262507677078247,
+              "dense_rank": 10
+            }
+          ]
+        },
+        "bm25": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-02",
+            "ZPOL-PY-02",
+            "ZPOL-PY-01",
+            "ZPOL-GC-04",
+            "ZPOL-RP-07",
+            "ZPOL-RF-03",
+            "ZPOL-QL-02",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-QL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-02",
+              "bm25_score": 11.343663188839574,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "bm25_score": 5.101089030187225,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "bm25_score": 2.739825636196356,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "bm25_score": 2.4683668206673803,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-RP-07",
+              "bm25_score": 1.839508010803456,
+              "bm25_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-RF-03",
+              "bm25_score": 1.724390718342668,
+              "bm25_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "bm25_score": 1.6891546819688648,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "bm25_score": 1.6306807159718377,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "bm25_score": 1.62283304879413,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "bm25_score": 1.5159577534906037,
+              "bm25_rank": 10
+            }
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-02",
+            "ZPOL-PY-02",
+            "ZPOL-QL-01",
+            "ZPOL-QL-02",
+            "ZPOL-RF-02",
+            "ZPOL-DL-02",
+            "ZPOL-PY-01",
+            "ZPOL-RP-09",
+            "ZPOL-GC-04",
+            "ZPOL-DL-01"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-02",
+              "rrf_score": 0.03278688524590164,
+              "hybrid_rank": 1,
+              "dense_rank": 1,
+              "bm25_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "rrf_score": 0.03225806451612903,
+              "hybrid_rank": 2,
+              "dense_rank": 2,
+              "bm25_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "rrf_score": 0.029910714285714284,
+              "hybrid_rank": 3,
+              "dense_rank": 4,
+              "bm25_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "rrf_score": 0.029418126757516764,
+              "hybrid_rank": 4,
+              "dense_rank": 9,
+              "bm25_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "rrf_score": 0.029411764705882353,
+              "hybrid_rank": 5,
+              "dense_rank": 8,
+              "bm25_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "rrf_score": 0.02877846790890269,
+              "hybrid_rank": 6,
+              "dense_rank": 10,
+              "bm25_rank": 9
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 7,
+              "dense_rank": null,
+              "bm25_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "rrf_score": 0.015873015873015872,
+              "hybrid_rank": 8,
+              "dense_rank": 3,
+              "bm25_rank": null
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "rrf_score": 0.015625,
+              "hybrid_rank": 9,
+              "dense_rank": null,
+              "bm25_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "rrf_score": 0.015384615384615385,
+              "hybrid_rank": 10,
+              "dense_rank": 5,
+              "bm25_rank": null
+            }
+          ]
+        },
+        "cross_encoder": {
+          "rank": 1,
+          "top10_ids": [
+            "ZPOL-PR-02",
+            "ZPOL-PY-02",
+            "ZPOL-RP-09",
+            "ZPOL-RF-02",
+            "ZPOL-DL-01",
+            "ZPOL-PY-01",
+            "ZPOL-QL-01",
+            "ZPOL-QL-02",
+            "ZPOL-DL-02",
+            "ZPOL-GC-04"
+          ],
+          "rows": [
+            {
+              "doc_id": "ZPOL-PR-02",
+              "cross_encoder_score": 4.200827598571777,
+              "rerank_rank": 1,
+              "hybrid_rank": 1
+            },
+            {
+              "doc_id": "ZPOL-PY-02",
+              "cross_encoder_score": -7.311675071716309,
+              "rerank_rank": 2,
+              "hybrid_rank": 2
+            },
+            {
+              "doc_id": "ZPOL-RP-09",
+              "cross_encoder_score": -8.38035774230957,
+              "rerank_rank": 3,
+              "hybrid_rank": 8
+            },
+            {
+              "doc_id": "ZPOL-RF-02",
+              "cross_encoder_score": -8.963122367858887,
+              "rerank_rank": 4,
+              "hybrid_rank": 5
+            },
+            {
+              "doc_id": "ZPOL-DL-01",
+              "cross_encoder_score": -10.643205642700195,
+              "rerank_rank": 5,
+              "hybrid_rank": 10
+            },
+            {
+              "doc_id": "ZPOL-PY-01",
+              "cross_encoder_score": -10.83505630493164,
+              "rerank_rank": 6,
+              "hybrid_rank": 7
+            },
+            {
+              "doc_id": "ZPOL-QL-01",
+              "cross_encoder_score": -10.969064712524414,
+              "rerank_rank": 7,
+              "hybrid_rank": 3
+            },
+            {
+              "doc_id": "ZPOL-QL-02",
+              "cross_encoder_score": -11.044660568237305,
+              "rerank_rank": 8,
+              "hybrid_rank": 4
+            },
+            {
+              "doc_id": "ZPOL-DL-02",
+              "cross_encoder_score": -11.061714172363281,
+              "rerank_rank": 9,
+              "hybrid_rank": 6
+            },
+            {
+              "doc_id": "ZPOL-GC-04",
+              "cross_encoder_score": -11.317459106445312,
+              "rerank_rank": 10,
+              "hybrid_rank": 9
+            }
+          ]
+        }
+      },
+      "cross_encoder_error": null
+    }
+  ],
+  "metrics": {
+    "dense": {
+      "questions": 16,
+      "hits": 16,
+      "misses": 0,
+      "hit_at_3_count": 13,
+      "hit_rate_at_3": 0.8125,
+      "mrr": 0.8104166666666667,
+      "ranks": [
+        2,
+        1,
+        1,
+        6,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    "bm25": {
+      "questions": 16,
+      "hits": 13,
+      "misses": 3,
+      "hit_at_3_count": 12,
+      "hit_rate_at_3": 0.75,
+      "mrr": 0.6223958333333334,
+      "ranks": [
+        8,
+        3,
+        1,
+        1,
+        null,
+        1,
+        2,
+        null,
+        1,
+        null,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "hybrid": {
+      "questions": 16,
+      "hits": 16,
+      "misses": 0,
+      "hit_at_3_count": 14,
+      "hit_rate_at_3": 0.875,
+      "mrr": 0.7439236111111112,
+      "ranks": [
+        3,
+        2,
+        1,
+        3,
+        9,
+        1,
+        1,
+        1,
+        1,
+        8,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "cross_encoder": {
+      "questions": 16,
+      "hits": 16,
+      "misses": 0,
+      "hit_at_3_count": 14,
+      "hit_rate_at_3": 0.875,
+      "mrr": 0.8619791666666666,
+      "ranks": [
+        8,
+        1,
+        2,
+        1,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "selected_retriever": {
+    "retriever": "cross_encoder",
+    "label": "Cross-encoder rerank",
+    "hit_rate_at_3": 0.875,
+    "mrr": 0.8619791666666666,
+    "tie_break_order": [
+      "cross_encoder",
+      "hybrid",
+      "dense",
+      "bm25"
+    ],
+    "rule": "highest Hit Rate@3, then highest MRR, then simpler retriever"
+  },
+  "failure_analyses": [
+    {
+      "question": "The delivery partner is not picking up calls",
+      "expected_doc_id": "ZPOL-DL-02",
+      "expected_text": "If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+      "ranks": {
+        "dense": 5,
+        "bm25": null,
+        "hybrid": 9,
+        "cross_encoder": 6
+      },
+      "shared_tokens": [
+        "the"
+      ],
+      "quoted_terms_not_in_policy": [],
+      "top_dense_doc": "ZPOL-SF-01",
+      "top_bm25_doc": "ZPOL-PY-02",
+      "fixed_by": [],
+      "cause": "missing exact term / vocabulary mismatch",
+      "remedy": "a query rewrite or synonym/alias list would be required; none of the four retrievers fixes this question."
+    },
+    {
+      "question": "I want all my personal data erased",
+      "expected_doc_id": "ZPOL-AC-01",
+      "expected_text": "An account deletion request is completed within 30 days; only invoices required by law are retained.",
+      "ranks": {
+        "dense": 1,
+        "bm25": null,
+        "hybrid": 1,
+        "cross_encoder": 1
+      },
+      "shared_tokens": [],
+      "quoted_terms_not_in_policy": [],
+      "top_dense_doc": "ZPOL-AC-01",
+      "top_bm25_doc": "none",
+      "fixed_by": [
+        "dense",
+        "hybrid",
+        "cross_encoder"
+      ],
+      "cause": "vocabulary mismatch",
+      "remedy": "Dense (cosine), Hybrid (RRF k=60), Cross-encoder rerank places the expected policy in the top 3."
+    }
+  ]
+}

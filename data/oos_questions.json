@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Do you deliver to London?",
+    "domain_type": "near_domain",
+    "reason": "No policy defines delivery geography or international coverage; the corpus only covers refunds, delays, payments, accounts, quality, promos, gift cards, safety and partner payouts."
+  },
+  {
+    "question": "Can I schedule a biryani order for next month?",
+    "domain_type": "near_domain",
+    "reason": "None of the 18 policies discuss advance scheduling or future-dated orders."
+  },
+  {
+    "question": "How many restaurants are listed in my city?",
+    "domain_type": "near_domain",
+    "reason": "The corpus contains no catalogue, coverage or restaurant-count information."
+  },
+  {
+    "question": "What is the monthly salary of a delivery partner?",
+    "domain_type": "near_domain",
+    "reason": "Only restaurant partner payouts (Tuesdays, ZF-330 disputes) are mentioned; rider compensation is absent."
+  },
+  {
+    "question": "What is the capital of France?",
+    "domain_type": "far_domain",
+    "reason": "General world knowledge unrelated to Zomato policies."
+  },
+  {
+    "question": "Who won the football World Cup in 2018?",
+    "domain_type": "far_domain",
+    "reason": "Sports history is outside the policy corpus."
+  },
+  {
+    "question": "How do I bake sourdough bread at home?",
+    "domain_type": "far_domain",
+    "reason": "Cooking instructions are not a Zomato support policy topic."
+  },
+  {
+    "question": "What is the boiling point of water at sea level?",
+    "domain_type": "far_domain",
+    "reason": "Basic science is unrelated to any policy document."
+  }
+]
