@@ -237,7 +237,14 @@ def check_report_preservation_and_idempotency():
     positions = [text.index(h) for h in headings]
     assert positions == sorted(positions)
 
-    section = text[text.index(TASK4_HEADING):].rstrip() + "\n"
+    rest = text[text.index(TASK4_HEADING) + len(TASK4_HEADING):]
+    next_idx = None
+    for marker in ["\n## Task 5", "\n## Task 6", "\n## Task 7"]:
+        idx = rest.find(marker)
+        if idx != -1 and (next_idx is None or idx < next_idx):
+            next_idx = idx
+    section = (rest[:next_idx] if next_idx is not None else rest).rstrip() + "\n"
+    section = TASK4_HEADING + section
     before = REPORT_PATH.read_text(encoding="utf-8")
     upsert_task4(REPORT_PATH, section)
     after = REPORT_PATH.read_text(encoding="utf-8")
