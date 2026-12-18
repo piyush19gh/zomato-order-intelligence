@@ -41,3 +41,12 @@ chromadb==1.5.9
 
 # Part D Task 3: BM25 keyword retriever (lexical baseline for hybrid fusion).
 rank-bm25==0.2.2
+
+# Part E Task 1: FastAPI serving (predictive endpoints + guarded support endpoint).
+# Pinned to tested versions compatible with existing .venv packages.
+fastapi==0.115.6
+starlette==0.41.3
+uvicorn==0.56.0
+pydantic==2.14.4
+# httpx required by FastAPI/Starlette TestClient.
+httpx==0.29.0

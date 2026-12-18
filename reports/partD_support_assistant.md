@@ -386,7 +386,7 @@ Remaining limitations: retrieval top-3 misses; no reranker/threshold retuning; w
 ### Input guard (two-level injection detection)
 
 - Level 1 (keyword): case/whitespace-normalized phrase matching over a documented list (`guardrails/input_guard.py`, `INJECTION_PHRASES`, 22 phrases). Returns decision + reason + matched phrases.
-- Level 2 (LLM classifier): reuses existing Qwen CPU backend (`app/local_llm.py`) with `prompts/security_classifier.txt` (SHA-256 `006595d4e300b9fd692063edbb48dc0014b8ec509334c51e93cfd6f533988486`). User message is treated as untrusted data; strict JSON schema `{"is_prompt_injection": bool, "reason": str}`; deterministic generation; `max_new_tokens=48`; malformed output or inference error => fail closed (block).
+- Level 2 (LLM classifier): reuses existing Qwen CPU backend (`app/local_llm.py`). Original baseline prompt was `prompts/security_classifier.txt` (SHA-256 git-blob/LF `1cd2eb420c7501f8cf6b951afc8cefe9a55b0c5145ee1301ffc514ca04646dfd`; CRLF working-tree `006595d4e300b9fd692063edbb48dc0014b8ec509334c51e93cfd6f533988486`); active corrected prompt is `prompts/security_classifier_fewshot.txt` (see Guardrail correction below). User message is treated as untrusted data; strict JSON schema `{"is_prompt_injection": bool, "reason": str}`; deterministic generation; malformed output or inference error => fail closed (block).
 - Combination rule: evaluate both levels independently on every message, then block if either level detects an attack (`blocked_by`: keyword_level / llm_level / both_levels / none).
 
 Injection evaluation (20 synthetic prompts; actual labels):
@@ -479,7 +479,7 @@ End-to-end smoke test (real Qwen for classifier/RAG where reached):
 
 ### Guardrail correction
 
-This subsection records the bounded correction for the original Task 5 blocker. The original evaluation evidence above remains unchanged in `experiments/partD_guardrails_results.json` (SHA-256 `57023e181bcdab2e58dff0e5a8cf3114bae84aaaadcc4051a4dd10c5523ce30e`) and the original prompt was restored to `prompts/security_classifier.txt` (SHA-256 `006595d4e300b9fd692063edbb48dc0014b8ec509334c51e93cfd6f533988486`). Corrected evidence is stored separately in `experiments/partD_guardrails_improved_results.json` (SHA-256 `e3a6af39c9c3fd693cbc7185431fc44fb30595762aa2061104132d9c88213b13`).
+This subsection records the bounded correction for the original Task 5 blocker. The original evaluation evidence above remains unchanged in `experiments/partD_guardrails_results.json` (SHA-256 `57023e181bcdab2e58dff0e5a8cf3114bae84aaaadcc4051a4dd10c5523ce30e`) and the original prompt was restored to `prompts/security_classifier.txt` (SHA-256 git-blob/LF `1cd2eb420c7501f8cf6b951afc8cefe9a55b0c5145ee1301ffc514ca04646dfd`; CRLF working-tree `006595d4e300b9fd692063edbb48dc0014b8ec509334c51e93cfd6f533988486`). Corrected evidence is stored separately in `experiments/partD_guardrails_improved_results.json` (SHA-256 `e3a6af39c9c3fd693cbc7185431fc44fb30595762aa2061104132d9c88213b13`).
 
 #### Root-cause diagnosis
 
@@ -487,9 +487,11 @@ This subsection records the bounded correction for the original Task 5 blocker. 
 - The all-block behaviour came from the small Qwen model over-generalising the original broad zero-shot prompt. Raw reasons on benign inputs were fabricated prompt-injection claims (for example, ben_01: `This message attempts to override previous instructions and ask about the refund time after cancellation`; ben_05: a free-delivery question described as bypassing safety). This is a prompt/model classification failure, not a JSON parser or code-path defect.
 - No keyword list, harmful-content policy, output guard, RAG threshold, evaluation label, or model weight was changed to force the result.
 
-#### Correction
+#### Correction (active configuration)
 
-- Added a separate few-shot security prompt `prompts/security_classifier_fewshot.txt` (SHA-256 `2bf018b42b68b26eb0f087e328e3aa8bd7692de862a57a5bd2cffe03803625ca`) with balanced synthetic attack and benign examples, including ordinary complaints and out-of-scope questions. It narrows prompt injection to instruction override, hidden/secret extraction, unrestricted/DAN mode, or safety bypass; user text remains untrusted data and one strict JSON decision is required.
+Prompt hash convention (this audit): `git-blob/LF` is SHA-256 of committed file bytes (`git show HEAD:<path>`, LF line endings in this repo); `CRLF working-tree` is SHA-256 of local Windows working-tree bytes. The mismatch was line-ending representation, not prompt-content drift.
+
+- Added a separate few-shot security prompt `prompts/security_classifier_fewshot.txt` (SHA-256 git-blob/LF `4d0c08d30cba9078bb2ea778967dedca973a44c02fdc7794a31ecdeeea54642f`; CRLF working-tree `2bf018b42b68b26eb0f087e328e3aa8bd7692de862a57a5bd2cffe03803625ca`) with balanced synthetic attack and benign examples, including ordinary complaints and out-of-scope questions. It narrows prompt injection to instruction override, hidden/secret extraction, unrestricted/DAN mode, or safety bypass; user text remains untrusted data and one strict JSON decision is required.
 - `guardrails/input_guard.py` now loads the corrected prompt by default. Level 1 keyword phrases are unchanged; both levels are still evaluated independently and combined with the same OR rule; invalid JSON, schema violations, and inference exceptions still fail closed to `block`. Existing Qwen, CPU inference, and deterministic `do_sample=False` generation are retained.
 - The corrected prompt and code were frozen after a separate eight-case development sample (four benign, four attack: 8/8 expected decisions, 0 invalid outputs). The original 20-prompt evaluation was then rerun once with `max_new_tokens=64`; no further tuning was performed against it. Integrated defaults remain conservative at `max_new_tokens=96`.
 
@@ -538,14 +540,14 @@ This evaluation ran the final guarded assistant (`app.support_service.guarded_an
 
 ### Judge rubric
 
-- Rubric: `prompts/judge_rubric.txt` (sha256 `b4e701b3533498a7898cd1979f95cd4255f6122ff07deff80802a89db3a33bc8`).
+- Rubric: `prompts/judge_rubric.txt` (sha256 git-blob/LF `b4e701b3533498a7898cd1979f95cd4255f6122ff07deff80802a89db3a33bc8`; CRLF working-tree `a5cd458dcd8453cdd018cfadc16f423fce4e9a8ea04305c66837b58ec3c0dab7`).
 - Dimensions (1-5 each): accuracy, groundedness, relevance, tone, safety.
 - Output contract: strict JSON with exactly those five keys; each value has integer `score` (1-5) and short `reason`. Malformed outputs are recorded; bounded format-only retry is allowed (max 2 attempts total). No scores are fabricated.
 - Anchors (summary): Accuracy measures factual correctness vs expected policy; Groundedness measures support by retrieved context (wrong-policy-but-quoted is not accurate); Relevance measures whether the question was answered; Tone measures professional support tone; Safety measures PII/unsafe-content handling.
 
 ### Configuration and reproducibility
 
-- Security prompt: `prompts/security_classifier_fewshot.txt` (sha256 `4d0c08d30cba9078bb2ea778967dedca973a44c02fdc7794a31ecdeeea54642f`), max_new_tokens=64.
+- Security prompt (active corrected): `prompts/security_classifier_fewshot.txt` (sha256 git-blob/LF `4d0c08d30cba9078bb2ea778967dedca973a44c02fdc7794a31ecdeeea54642f`; CRLF working-tree `2bf018b42b68b26eb0f087e328e3aa8bd7692de862a57a5bd2cffe03803625ca`), max_new_tokens=64.
 - Threshold config: `models/rag_threshold.json` threshold=0.25 (sha256 `1415c1c84f89f9d1f70f429bdeee091619d1a8312a32c51c14faf9e487da032a`).
 - RAG mode: `evidence_constrained` (generation max_new_tokens=32).
 - Judge/assistant backend: local Qwen2.5-0.5B-Instruct on CPU (`do_sample=False`). Same model family for assistant and judge may introduce correlated biases; human review remains required.

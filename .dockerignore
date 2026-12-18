@@ -3,6 +3,12 @@
 .gitignore
 .dockerignore
 
+# Secrets / env files
+.env
+.env.*
+*.pem
+*.key
+
 # Python virtual environments
 .venv
 venv

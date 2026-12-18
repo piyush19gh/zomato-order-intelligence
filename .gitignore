@@ -47,3 +47,9 @@ htmlcov/
 # NOTE: Generated CSV/JSON data and saved model artifacts are intentionally
 # NOT ignored. Do not add broad patterns such as *.csv, *.json, or models/*
 # unless the assignment explicitly requires it.
+
+# Environment/secret files
+.env
+.env.*
+*.pem
+*.key

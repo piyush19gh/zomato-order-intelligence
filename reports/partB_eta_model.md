@@ -1,10 +1,9 @@
 ﻿# Part B Stage 1 - Delivery-time (ETA) regression
 
-> Scope of this report: Stage 1 tasks **1 to 4 only** (problem framing, baseline,
-> feature engineering, leakage register, linear regression, KNN and regularised
-> Ridge/Lasso/ElasticNet models). Tree ensembles, final tuning, residual analysis
-> and the saved artefact are not implemented yet, and no Stage 2 or Stage 3 work is
-> included.
+> Scope of this report: Stage 1 tasks **1 to 8 complete** (problem framing, baseline,
+> feature engineering, leakage register, linear/KNN, regularisation, tree ensembles,
+> validation/tuning/experiment tracking, residual/segment analysis, and saved artefact).
+> Stage 2 and Stage 3 are documented in their own Part B reports.
 
 ## 1. Problem framing
 
@@ -313,12 +312,12 @@ number uses the test set for selection.
 4. KNN evaluates all 15 required odd `k` values with 5-fold CV.
 5. The validation split, linear coefficients and KNN CV table are reproducible.
 
-## 9. Outstanding work
+## 9. Historical milestone note
 
-Stage 1 tasks 5-8 (tree ensembles, validation protocol, tuning, experiment log,
-residual analysis and the saved `models/eta_pipeline.joblib`) are intentionally
-**not** implemented in this milestone. Task 4 regularisation is complete and is
-reported in section 10.
+The earlier Stage 1-only milestone recorded tasks 5-8 as outstanding at that time.
+The completed evidence for tree ensembles, validation/tuning/experiment tracking,
+residual analysis and the saved `models/eta_pipeline.joblib` is preserved in the
+sections below.
 
 ## 10. Regularisation (task 4)
 

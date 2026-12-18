@@ -279,7 +279,7 @@ def test_report_persistence_preserves_completed_review():
     assert 'Mean absolute difference: 0.50' in report
     assert 'Agreement within one point: 7/8 = 87.5%' in report
     assert 'Exact agreement: 6/8 = 75.0%' in report
-    assert 'selected unrelated policy `ZPOL-RP-09` instead of `ZPOL-RF-01`' in report
+    assert 'selecting an unrelated policy (`ZPOL-RP-09` instead of `ZPOL-RF-01`)' in report
     assert 'Human oversight recommendation:' in report
 
 
